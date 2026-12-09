@@ -1,709 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmartCare JKN prototype</title>
-<meta name="claude:search" content="An interactive mobile app prototype for a health insurance member app concept, shown inside a phone frame on desktop and full screen on phones. Visitors describe symptoms in their own words, answer adaptive follow-up questions, get a pre-assessment that recommends the ER or a clinic referral, then book a hospital slot, show a QR pass, track the queue, check coverage, collect medicine and get reminders. Warm off-white and forest green design in English. A clickable app mock-up, symptom checker, UI prototype or demo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE: calm, friendly, practical health companion. IDEA: a shipped app on a real phone.
-   PICTURE: the phone itself, centred, fully clickable. COLOUR/TYPE: warm paper, forest green, sunflower; Plus Jakarta Sans.
-   LAYOUT: info column left + phone right on desktop; app full screen under 600px. */
-:root{color-scheme:light dark;--bg:light-dark(#E9EEF6,#0F1724);--ink:light-dark(#111827,#EEF2F8);--muted:light-dark(#5B6474,#A7B3C6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}
-:focus-visible{outline:3px solid #8DB1F5;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#00843F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>MyJKN+ · prototype</title>
+  <meta name="description" content="MyJKN+ is a clickable concept prototype of an upgraded JKN member app: describe symptoms in your own words, get pointed to the ER or the right clinic, book with a referral, show a QR pass, track the queue and collect medicine.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+  <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
-<style>
-.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:64px;padding:24px 5vw}
-.info{max-width:390px;display:flex;flex-direction:column;gap:16px}
-.info h1{margin:0;font-size:44px;line-height:1.05;font-weight:800;text-wrap:balance}
-.info p{margin:0;color:var(--muted);font-size:16px}
-.info h2{margin:6px 0 0;font-size:15px}
-.tag{align-self:flex-start;font-size:13px;font-weight:700;background:#FFF4D6;color:#7A4B00;border-radius:8px;padding:5px 10px}
-.jump{display:flex;flex-wrap:wrap;gap:8px}
-.jump button{min-height:40px;padding:0 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);background:transparent;font-size:14px;font-weight:600}
-.jump button[aria-current=true]{background:#2F64D6;border-color:#2F64D6;color:#fff}
-.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.cases button{text-align:left;padding:12px 14px;border-radius:14px;border:0;font-size:14px;line-height:1.35}
-.device{width:414px;height:868px;flex:none;border-radius:56px;background:#101412;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 2px #2A302C;position:relative;transform:scale(var(--s,1));transform-origin:center;margin:calc((var(--s,1) - 1) * 434px) calc((var(--s,1) - 1) * 207px)}
-.device::before{content:"";position:absolute;top:22px;left:50%;width:110px;height:30px;margin-left:-55px;border-radius:16px;background:#101412;z-index:5}
-.screen{width:390px;height:844px;border-radius:44px;overflow:hidden;background:#F5F7FB;color:#111827;color-scheme:light;position:relative}
-@media(max-width:900px){.info{display:none}.stage{padding:16px}}
-@media(max-width:600px){.stage{padding:0;min-height:100dvh}.device{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none;transform:none;margin:0;background:#F5F7FB}.device::before{display:none}.screen{width:100%;height:100%;border-radius:0}}
-</style>
-<div class="stage">
-  <section class="info" aria-label="About this prototype">
-    <span class="tag">Team concept prototype, not an official app</span>
-    <h1>SmartCare JKN</h1>
-    <p>An upgraded JKN member app: describe your symptoms in your own words, answer follow-up questions, and get pointed to the ER or the right clinic, hospital, doctor and time.</p>
-    <p style="font-size:14px"><b>Language: EN</b> (English)</p>
-    <p style="font-size:14px">Flow: symptom check → book Faskes 1 (puskesmas) → the GP refers you if needed → book the hospital with that referral.</p>
-    <h2>Demo cases</h2>
-    <div class="cases">
-      <button data-case="1" style="background:#FBE9E5;color:#3B2A26"><b style="color:#A3321F">Case 1: ER</b><br>Chest pain spreading to the arm</button>
-      <button data-case="2" style="background:#E8F0FD;color:#111827"><b style="color:#2F64D6">Case 2: Referral</b><br>Cough for 3 weeks, night sweats</button>
+  <main class="stage">
+
+    <!-- Desktop only: about the prototype (hidden on tablets and phones) -->
+    <section class="info" aria-label="About MyJKN+">
+      <div class="site-brand">
+        <svg class="logo" width="40" height="40" viewBox="0 0 32 32" aria-hidden="true">
+          <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00A651"/><stop offset="1" stop-color="#0A5BAA"/></linearGradient></defs>
+          <rect width="32" height="32" rx="9" fill="url(#brandGrad)"/>
+          <path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#fff"/>
+        </svg>
+        <span class="word">MyJKN<b>+</b></span>
+        <span class="tag">Concept prototype</span>
+      </div>
+
+      <h1>Know where to go <span class="grad">before you leave home.</span></h1>
+      <p class="lede">An upgraded JKN member app. Describe how you feel in your own words, answer a few follow-up questions, and get pointed to the ER or the right clinic, hospital, doctor and time.</p>
+
+      <ul class="features">
+        <li><span class="f-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span>
+          <span><b>AI symptom check</b>Adaptive questions and a pre-assessment: ER now, or Faskes 1 first.</span></li>
+        <li><span class="f-ic blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg></span>
+          <span><b>Booking that follows the referral</b>Faskes 1 → doctor's referral → hospital slot, ranked for you.</span></li>
+        <li><span class="f-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg></span>
+          <span><b>From QR pass to medicine in hand</b>Live queue, coverage check, pharmacy pickup and reminders.</span></li>
+      </ul>
+
+      <div>
+        <p class="label">Try a demo case</p>
+        <div class="cases">
+          <button class="case er" data-case="1"><b>Case 1 · Emergency</b>Chest pain spreading to the arm<span class="go">Start →</span></button>
+          <button class="case ref" data-case="2"><b>Case 2 · Referral</b>Cough for 3 weeks, night sweats<span class="go">Start →</span></button>
+        </div>
+      </div>
+
+      <div>
+        <p class="label">Jump to a screen</p>
+        <nav class="jump" id="jump" aria-label="Jump to a screen"></nav>
+      </div>
+
+      <p class="fine">Team concept prototype, not an official BPJS Kesehatan app. Names, numbers and hospitals are sample data; follow-up questions are scripted to show how the AI would adapt. Open this page on a phone to use the app full screen.</p>
+    </section>
+
+    <!-- The app: framed phone on desktop, full screen on phones -->
+    <div class="phone-col">
+      <div class="device-wrap">
+        <div class="device" id="device">
+          <div class="screen" id="app" aria-live="polite"></div>
+        </div>
+      </div>
     </div>
-    <h2>Jump to a screen</h2>
-    <nav class="jump" id="jump" aria-label="Jump to a screen"></nav>
-    <p style="font-size:13px">Names, numbers and hospitals are sample data. Follow-up questions are scripted to show how the AI would adapt.</p>
-  </section>
-  <div class="device" id="device"><div class="screen" id="app" aria-live="polite"></div></div>
-</div>
 
-<style>
-.scr{height:100%;display:flex;flex-direction:column}
-.bd{flex:1;overflow-y:auto;padding:14px 20px 18px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
-.bd::-webkit-scrollbar{display:none}.bd>*{flex-shrink:0}
-.top{display:flex;align-items:center;gap:4px;padding:54px 8px 2px}
-.ib{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;border-radius:22px;flex:none}
-.ttl{font-size:17px;font-weight:700}.sub{font-size:12px;color:#6B7280}
-.lang{margin-left:auto;margin-right:12px;flex:none;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#4B5563;background:#EEF1F6;border-radius:999px;padding:4px 9px}
-.card{background:#fff;border:1px solid #E3E8F0;border-radius:18px;padding:16px}
-.h2{font-size:15px;font-weight:700}
-.q{font-size:21px;font-weight:800;line-height:1.3;margin:0}
-.mut{font-size:13px;color:#6B7280;line-height:1.5}
-.btn{width:100%;height:52px;border:0;border-radius:14px;background:#2F64D6;color:#fff;font-size:15px;font-weight:700;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn.o{background:#fff;color:#2F64D6;border:1.5px solid #2F64D6}
-.btn.sm{height:40px;width:auto;padding:0 14px;font-size:13px;display:inline-flex}
-.foot{padding:12px 20px 22px;background:#F5F7FB;display:flex;gap:10px}
-.chip{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #D5DCE6;background:#fff;font-size:13px;font-weight:600}
-.chip.on{border-color:#2F64D6;background:#E8F0FD;color:#1E4FB8}
-.opt{width:100%;min-height:52px;display:flex;align-items:center;gap:12px;padding:10px 16px;border:1.5px solid #E3E8F0;border-radius:14px;background:#fff;text-align:left;font-size:14px;font-weight:600}
-.opt.on{border-color:#2F64D6;background:#E8F0FD;color:#1E4FB8}
-.box{width:22px;height:22px;flex:none;border-radius:6px;border:2px solid #C3CBD6;display:grid;place-items:center}
-.opt.on .box{background:#2F64D6;border-color:#2F64D6}
-.round{border-radius:11px}
-.ta{width:100%;border:1.5px solid #D5DCE6;border-radius:14px;padding:12px 14px;font:16px/1.5 'Plus Jakarta Sans',sans-serif;background:#fff;color:#111827;resize:none}
-.ta:focus{outline:none;border-color:#2F64D6}
-.ai{align-self:flex-start;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#1E4FB8;background:#EEF4FF;border-radius:999px;padding:5px 10px}
-.prog{height:6px;border-radius:3px;background:#E3E8F0;overflow:hidden}.prog i{display:block;height:100%;background:#2F64D6;border-radius:3px}
-.badge{flex:none;font-size:11px;font-weight:700;border-radius:999px;padding:4px 10px}
-.row{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}.row svg{flex:none;margin-top:1px}
-.sel{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:16px;background:#fff;border:2px solid #E3E8F0;text-align:left;width:100%}
-.sel.on{border-color:#2F64D6}
-.err{font-size:13px;color:#A3321F;font-weight:600}
-.scrim{position:absolute;inset:0;background:rgba(20,24,22,.45);border:0;z-index:10;cursor:default}
-.sheet{position:absolute;left:0;right:0;bottom:0;z-index:11;background:#F5F7FB;border-radius:24px 24px 0 0;padding:10px 20px 28px;display:flex;flex-direction:column;gap:12px;animation:up .25s ease-out}
-@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
-.kind{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:16px;border-radius:18px;border:1.5px solid #E3E8F0;background:#fff;width:100%}
-.kind:hover{border-color:#2F64D6}.kic{width:46px;height:46px;border-radius:23px;display:grid;place-items:center;flex:none}
-.lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border:1px solid #E3E8F0;border-radius:16px;background:#fff}
-.card .lrow{border:0;border-bottom:1px solid #EEF1F6;border-radius:0;padding:12px 2px}.card .lrow:last-child{border-bottom:0}
-.sw{flex:none;width:48px;height:28px;border-radius:14px;border:0;background:#C3CBD6;position:relative;padding:0}.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;transition:left .15s}.sw.on{background:#2F64D6}.sw.on i{left:23px}
-.toast{position:absolute;left:20px;right:20px;bottom:96px;z-index:20;background:#111827;color:#fff;font-size:13px;font-weight:600;border-radius:12px;padding:12px 14px;animation:f .2s ease-out}
-details summary::-webkit-details-marker{display:none}
-.nav{height:76px;background:#fff;border-top:1px solid #E3E8F0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:8px;position:relative}
-.nav .fab{justify-content:flex-start}.nav .fab span{width:60px;height:60px;margin-top:-22px;border-radius:30px;background:#2F64D6;display:grid;place-items:center;box-shadow:0 6px 14px rgba(47,100,214,.35)}
-.nav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:#6B7280}
-.nav button.on{color:#2F64D6;font-weight:800}
-.fade{animation:f .22s ease-out}@keyframes f{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(max-width:600px){.top{padding-top:14px}.bd.home{padding-top:18px!important}}
-</style>
+  </main>
 
-<script>
-{
-const blankCheck = () => ({ step: 0, text: '', dur: null, pat: null, other: {}, otherText: '', fu: {}, err: '', sent: false });
-const S = { scr: 'home', hist: [], toast: '', pref: { wa: true, rem: true, share: true, research: false, bio: false }, autodebit: true, fk: 0, svcQ: '', visit: 'v2', sheet: false, bk: { kind: 'hosp', day: 0, fs: null, booked: false, hbooked: false, ref: false }, ck: blankCheck(), cond: 'tb', hosp: 0, slot: 2, cur: 2, cover: 'tb', pick: 0, redeemed: false, taken: { 0: true, 1: true } };
-const SCREENS = [['home', 'Home'], ['check', 'Symptom check'], ['book', 'Book a visit'], ['fktp', 'Faskes 1'], ['hosp', 'Hospital (referral)'], ['pass', 'Entry pass'], ['queue', 'My queue'], ['cover', 'What is covered?'], ['meds', 'My medicines'], ['reminders', 'Reminders'], ['services', 'All services'], ['notifs', 'Notifications'], ['profile', 'Profile'], ['history', 'Visit history'], ['labs', 'Lab results'], ['claims', 'Bills & claims'], ['member', 'Member info'], ['dues', 'Contributions'], ['help', 'Help']];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ic = (d, c = 'currentColor', s = 22, w = 1.9) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const I = {
-  back: 'M15 18l-6-6 6-6', bell: 'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',
-  plus: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z', cal: 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
-  qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
-  pill: 'M10.5 20.5l10-10a4.9 4.9 0 0 0-7-7l-10 10a4.9 4.9 0 0 0 7 7zM8.5 8.5l7 7', doc: 'M4 4h12l4 4v12H4zM8 12h8M8 16h5',
-  home: 'M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z', user: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6',
-  check: 'M5 12l5 5 9-10', info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16h.01',
-  globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', spark: 'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',
-  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2', pin: 'M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4'
-};
-const LANG = `<span class="lang" title="Language: English">${ic(I.globe, '#4B5563', 13, 2)}EN</span>`;
-const top = (t, sub, back = 'home', act = 'back') => `<div class="top"><button class="ib" data-act="${act}" data-v="${back}" aria-label="Back">${ic(I.back)}</button><div><div class="ttl">${t}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div>${LANG}</div>`;
-const chips = (list, on, act) => list.map(([v, l]) => `<button class="chip${on(v) ? ' on' : ''}" data-act="${act}" data-v="${v}">${l}</button>`).join('');
-const tick = (on, round) => `<span class="box${round ? ' round' : ''}">${on ? ic(I.check, '#fff', 14, 3) : ''}</span>`;
-
-/* ---------- symptom check content ---------- */
-const DUR = [['lt1h', 'Less than 1 hour'], ['1to6h', '1–6 hours'], ['6to24h', '6–24 hours'], ['1to3d', '1–3 days'], ['4to7d', '4–7 days'], ['1to2w', '1–2 weeks'], ['2to4w', '2–4 weeks'], ['1to3m', '1–3 months'], ['gt3m', 'More than 3 months']];
-const PAT = [['constant', 'Constant, it doesn\'t go away'], ['comesgoes', 'Comes and goes'], ['worse', 'Getting worse'], ['better', 'Getting better'], ['activity', 'Only during activity'], ['night', 'Mostly at night']];
-const OTHER = [['fever', 'Fever'], ['sob', 'Shortness of breath'], ['nausea', 'Nausea or vomiting'], ['sweat', 'Cold sweat'], ['dizzy', 'Dizziness'], ['tired', 'Tiredness'], ['nsweat', 'Night sweats'], ['wloss', 'Weight loss'], ['none', 'None']];
-const TREES = {
-  cardiac: [
-    { id: 'radiate', type: 'yn', q: 'Does the pain spread to other parts of your body?', why: 'Pain from the heart often spreads to the arm, jaw or back.', opts: [['larm', 'Left arm'], ['rarm', 'Right arm'], ['shoulder', 'Shoulder'], ['jaw', 'Jaw or neck'], ['back', 'Back'], ['stomach', 'Upper stomach']] },
-    { id: 'ptype', type: 'choice', q: 'Which best describes the pain?', why: 'The type of pain helps tell heart, lung and stomach causes apart.', opts: [['pressure', 'Pressure, tightness or heaviness'], ['sharp', 'Sharp or stabbing'], ['burning', 'Burning, worse after eating'], ['breath', 'Worse when breathing in or pressing the chest']] },
-    { id: 'assoc', type: 'yn', q: 'Does it come with nausea, cold sweat or feeling faint?', why: 'These together with chest pain can be a warning sign.', opts: [['nausea', 'Nausea or vomiting'], ['csweat', 'Cold sweat'], ['faint', 'Feeling faint'], ['palp', 'Racing or irregular heartbeat']] },
-    { id: 'risk', type: 'multi', q: 'Do any of these apply to you?', why: 'Risk factors change how likely a heart cause is.', opts: [['hbp', 'High blood pressure'], ['dm', 'Diabetes'], ['chol', 'High cholesterol'], ['smoke', 'I smoke'], ['fam', 'Heart disease in my family'], ['none', 'None of these']] }
-  ],
-  resp: [
-    { id: 'phlegm', type: 'yn', q: 'Are you coughing up phlegm?', why: 'The colour of the phlegm points to different causes.', opts: [['clear', 'Clear or white'], ['yellow', 'Yellow or green'], ['blood', 'Streaked with blood']] },
-    { id: 'tbs', type: 'yn', q: 'Have you had night sweats, weight loss or less appetite?', why: 'With a long cough, these can be signs of TB.', opts: [['nsweat', 'Night sweats'], ['wloss', 'Weight loss'], ['appetite', 'Less appetite']] },
-    { id: 'contact', type: 'yn', q: 'Has anyone you live with had TB or a long cough?', why: 'TB spreads between people who live together.', opts: [] },
-    { id: 'sob', type: 'yn', q: 'Do you feel short of breath?', why: 'Breathlessness changes how urgently you should be seen.', opts: [['walk', 'When walking or climbing stairs'], ['rest', 'Even at rest'], ['nightb', 'At night']] }
-  ],
-  general: [
-    { id: 'fever', type: 'yn', q: 'Do you have a fever?', why: 'Fever helps separate infections from other causes.', opts: [['f38', 'Up to 38°C'], ['f39', '38–39°C'], ['f40', 'Above 39°C']] },
-    { id: 'daily', type: 'choice', q: 'How much does it affect your daily activities?', why: 'This tells us how soon you should be seen.', opts: [['nada', 'Not at all'], ['some', 'Somewhat'], ['lot', 'I can\'t do my usual activities']] },
-    { id: 'med', type: 'yn', q: 'Have you taken any medicine for it?', why: 'So the doctor knows what has already been tried.', opts: [['para', 'Paracetamol'], ['otc', 'Other over-the-counter medicine']] }
-  ]
-};
-const treeOf = t => /chest|heart|dada|jantung/i.test(t) ? 'cardiac' : /cough|breath|phlegm|batuk|sesak|dahak/i.test(t) ? 'resp' : 'general';
-const P = {
-  tb: ['Pulmonary TB', 'A cough for more than 2 weeks with night sweats or weight loss needs a TB test.', 'Your primary clinic (Puskesmas Sukamaju). Sputum tests and TB medicine are available there; the clinic refers you to a specialist if needed.', ['Sputum test or rapid molecular test (TCM)', 'Chest X-ray if the doctor asks for it', 'Free TB medicine for the whole treatment (at least 6 months)', 'Screening for people you live with'], ['Masks and vitamins you buy yourself', 'Upgrading your room class if you are admitted'], ['JKN card (digital) or ID card', 'Notes: when the cough started, any blood', 'Your most recent weight', 'Come in the morning: the first phlegm after waking is best for the test', 'Names of people you live with'], 'you cough up a lot of blood, have severe breathlessness, or feel very weak.'],
-  bronk: ['Bronchitis', 'Inflamed airways, often after a cold, causing a long cough with phlegm.', 'Your primary clinic. It can usually be treated there.', ['Doctor\'s consultation', 'Medicine on prescription', 'Referral to a lung specialist if it doesn\'t improve'], ['Over-the-counter cough medicine'], ['JKN card (digital) or ID card', 'Notes on when the cough started and the phlegm colour', 'List of medicines you have taken'], 'breathlessness gets worse, lips turn bluish, or a high fever won\'t come down.'],
-  asthma: ['Asthma or airway allergy', 'A cough that returns at night or in cold air can point to asthma.', 'Your primary clinic first; it refers you for a lung function test if needed.', ['Consultation and asthma medicine on prescription', 'Inhalers on the national formulary', 'Referral to a specialist if needed'], ['A nebuliser for home'], ['JKN card (digital) or ID card', 'Notes on when attacks happen and what triggers them', 'Any inhaler you have used'], 'you are too breathless to talk or your inhaler doesn\'t help.'],
-  pneu: ['Pneumonia', 'A lung infection, usually with fever and breathlessness.', 'Your primary clinic today; it refers you to hospital if needed.', ['Consultation, chest X-ray if needed', 'Antibiotics on prescription', 'Hospital care if the doctor decides it is needed'], ['Upgrading your room class'], ['JKN card (digital) or ID card', 'Your temperature readings', 'List of medicines you have taken'], 'breathing becomes fast or difficult, or you become confused.'],
-  flu: ['Flu or respiratory infection', 'A few days of fever with a runny nose, cough or sore throat, usually a virus.', 'Your primary clinic.', ['Doctor\'s consultation', 'Medicine for fever and symptoms on prescription'], ['Vitamins or flu medicine you buy yourself'], ['JKN card (digital) or ID card', 'Your temperature and which day of fever it is'], 'fever stays above 39°C for more than 3 days, or you have breathlessness or seizures.']
-};
-const LV = { 3: ['Likely', '#FCEFD0', '#7A4B00'], 2: ['Possible', '#EEF1F6', '#4B5563'], 1: ['Less likely', '#F1F3F6', '#4B5563'] };
-const lab = (list, id) => (list.find(x => x[0] === id) || [, ''])[1];
-const yes = id => (S.ck.fu[id] || {}).yn === 'yes';
-const picked = id => { const f = S.ck.fu[id] || {}, t = TREES[treeOf(S.ck.text)].find(x => x.id === id); return t ? t.opts.filter(o => f.opts && f.opts[o[0]]).map(o => o[1]).concat(f.other ? [f.other] : []) : []; };
-
-function assess() {
-  const c = S.ck, tr = treeOf(c.text), shortDur = ['lt1h', '1to6h', '6to24h'].includes(c.dur), longDur = ['2to4w', '1to3m', 'gt3m'].includes(c.dur);
-  const why = [];
-  why.push(`${esc(c.text.trim() || 'Your complaint')}`);
-  if (c.dur) why.push(`For ${lab(DUR, c.dur).toLowerCase()}, ${lab(PAT, c.pat).toLowerCase() || 'pattern not given'}`);
-  const oth = OTHER.filter(o => c.other[o[0]] && o[0] !== 'none').map(o => o[1].toLowerCase());
-  if (c.otherText.trim()) oth.push(esc(c.otherText.trim()));
-  if (oth.length) why.push('Also: ' + oth.join(', '));
-  if (tr === 'cardiac') {
-    const f = c.fu, risks = picked('risk').filter(r => r !== 'None of these');
-    let score = (shortDur ? 1 : 0) + (yes('radiate') ? 1 : 0) + ((f.ptype || {}).choice === 'pressure' ? 1 : 0) + (yes('assoc') ? 1 : 0) + (risks.length ? 1 : 0) + (c.pat === 'worse' ? 1 : 0);
-    if (yes('radiate')) why.push('Pain spreads to: ' + picked('radiate').join(', ').toLowerCase());
-    if ((f.ptype || {}).choice) why.push('Pain feels like: ' + lab(TREES.cardiac[1].opts, f.ptype.choice).toLowerCase());
-    if (yes('assoc')) why.push('With: ' + picked('assoc').join(', ').toLowerCase());
-    if (risks.length) why.push('Risk factors: ' + risks.join(', ').toLowerCase());
-    if (score >= 2) return { level: 'er', title: 'Possible heart attack', sci: 'Acute coronary syndrome', why, similar: [['Unstable angina', 2, 'Reduced blood flow to the heart; also needs the ER.'], ['Pericarditis', 1, 'Inflamed lining around the heart; pain often sharper when lying down.'], ['Acid reflux (GERD)', 1, 'Burning pain after meals; only considered once the heart is ruled out.']] };
-    return { level: 'urgent', title: 'Chest pain to check today', sci: 'Possible acid reflux or muscle pain', why, similar: [['Acid reflux (GERD)', 2, 'Burning pain, worse after eating or lying down.'], ['Chest wall muscle pain', 2, 'Hurts when pressing the chest or moving.'], ['Angina', 1, 'Heart-related pain during activity; the doctor will check.']] };
-  }
-  if (tr === 'resp') {
-    const tb = longDur && (yes('tbs') || picked('phlegm').includes('Streaked with blood'));
-    if (yes('phlegm')) why.push('Phlegm: ' + picked('phlegm').join(', ').toLowerCase());
-    if (yes('tbs')) why.push('Also noticed: ' + picked('tbs').join(', ').toLowerCase());
-    if (yes('contact')) why.push('Someone at home has had TB or a long cough');
-    if (yes('sob')) why.push('Short of breath: ' + picked('sob').join(', ').toLowerCase());
-    if (picked('sob').includes('Even at rest')) return { level: 'er', title: 'Breathing difficulty at rest', sci: 'Needs urgent assessment', why, similar: [['Pneumonia', 2, 'Lung infection with fever and fast breathing.'], ['Severe asthma attack', 2, 'Airways narrow; inhaler may not help.'], ['Pulmonary TB', 1, 'Long cough with night sweats or weight loss.']] };
-    if (tb) return { level: 'ref', cond: 'tb', title: 'Possible pulmonary TB', sci: 'Tuberculosis (needs a sputum test to confirm)', why, similar: [['Bronchitis', 2, 'Long cough with phlegm after a cold.', 'bronk'], ['Asthma', 1, 'Cough that returns at night or in cold air.', 'asthma'], ['Pneumonia', 1, 'Lung infection, usually with fever.', 'pneu']] };
-    return { level: 'ref', cond: 'bronk', title: 'Possible bronchitis', sci: 'Inflamed airways', why, similar: [['Asthma', 2, 'Cough that returns at night or in cold air.', 'asthma'], ['Flu or respiratory infection', 2, 'Usually clears within a week or two.', 'flu'], ['Pulmonary TB', 1, 'Worth testing if the cough passes 2 weeks.', 'tb']] };
-  }
-  if (yes('fever')) why.push('Fever: ' + picked('fever').join(', '));
-  return { level: 'clinic', cond: 'flu', title: 'Likely a common infection', sci: 'Flu or respiratory infection', why, similar: [['Dengue fever', 1, 'High sudden fever; check platelets on day 3.'], ['Typhoid', 1, 'Fever that rises slowly, often with stomach pain.']] };
-}
-const CASES = {
-  1: { step: 0, text: 'Heavy chest pain, like a weight pressing on me. Started this morning while climbing the stairs.', dur: '1to6h', pat: 'constant', other: { sob: true, sweat: true, nausea: true }, otherText: '', err: '', sent: false,
-    fu: { radiate: { yn: 'yes', opts: { larm: true, jaw: true }, other: '' }, ptype: { choice: 'pressure' }, assoc: { yn: 'yes', opts: { nausea: true, csweat: true }, other: '' }, risk: { opts: { hbp: true, smoke: true }, other: '' } } },
-  2: { step: 0, text: 'Cough for about 3 weeks, sometimes with phlegm. I feel tired all the time.', dur: '2to4w', pat: 'worse', other: { tired: true, nsweat: true, wloss: true }, otherText: '', err: '', sent: false,
-    fu: { phlegm: { yn: 'yes', opts: { clear: true }, other: '' }, tbs: { yn: 'yes', opts: { nsweat: true, wloss: true }, other: '' }, contact: { yn: 'no', opts: {}, other: '' }, sob: { yn: 'yes', opts: { walk: true }, other: '' } } }
-};
-
-/* ---------- other data ---------- */
-const HOSP = [['RS Mitra Sehat', 'dr. Andi Pratama, Sp.PD', '3.2 km', '25 min', 'Wed 09:30', 'Best match'], ['RSUD Kota Sukamaju', 'dr. Sari Wulandari, Sp.PD', '5.8 km', '70 min', 'Wed 08:00', 'Type B'], ['RS Harapan Bunda', 'dr. Budi Santoso, Sp.PD', '7.1 km', '35 min', 'Thu 10:00', 'Afternoons']];
-const HRS = ['08', '09', '10', '11', '12', '13'], LEFT = [0, 0, 2, 2, 2, 3];
-const STEPS = [['Arrive and scan QR', 'Scan at the kiosk, ground floor', '09:34', 'Please scan your QR', 'Scan your QR at the kiosk on the ground floor.', '09:30'], ['Blood pressure and temperature', 'Results go straight into your record', '09:41', 'Head to the nurse station', 'A nurse checks your blood pressure and temperature.', '09:38'], ['See the doctor', 'Internal medicine · 3 people ahead', '10:02', 'Waiting for the doctor', '3 more people before you.', '09:52'], ['Laboratory', 'Routine blood test · results in the app', '10:25', 'Head to the lab', 'Routine blood draw, ground floor.', '10:10'], ['Collect medicine', 'The doctor has sent your prescription', '10:48', 'Medicine being prepared', 'Collect at counter B when your number shows.', '10:45'], ['Done', 'No charge for covered services', '10:50', 'Visit complete', 'Summary and next check-up are in Reminders.', 'Done']];
-const COVER = {
-  tb: ['Tuberculosis (TB)', 'TB medicine is free through the national TB programme, so you don\'t need to buy it.', [['TB medicine through the national programme', 'Sputum test or rapid molecular test', 'Chest X-ray and regular check-ups when indicated'], ['Upgrading your inpatient room class: you pay the difference', 'Going to hospital without a referral, except emergencies'], ['Vitamins bought without a prescription', 'Services without a medical reason']]],
-  ht: ['High blood pressure', 'Once stable, check-ups and monthly medicine go through the Referral Back Programme (PRB) at your clinic or a PRB pharmacy.', [['Medicine on the national formulary', 'Regular check-ups and tests when indicated'], ['Medicine outside the national formulary', 'Hospital check-ups without an active referral'], ['A home blood pressure monitor']]],
-  er: ['Emergency care', 'In a real emergency you can go straight to any ER; JKN covers it without a referral.', [['ER assessment and treatment', 'Admission if the doctor decides it is needed', 'Ambulance transfer between hospitals when referred'], ['Room-class upgrade after admission', 'Non-emergency visits to the ER'], ['Services without a medical reason']]]
-};
-const GRP = [['Covered', '#E8F0FD', '#1E4FB8', '#2F64D6'], ['Check first', '#FCEFD0', '#7A4B00', '#B4690E'], ['Not covered', '#FBE9E5', '#A3321F', '#A3321F']];
-const MEDS = [['Amlodipine 5 mg · 30 tablets', '1 tablet every morning. Don\'t stop on your own.'], ['Omeprazole 20 mg · 14 capsules', '1 capsule 30 minutes before breakfast.'], ['Iron tablets · 30 tablets', '1 tablet after dinner. Not with tea, coffee or milk; leave 2 hours.']];
-const DOSES = [['06:30', 'Omeprazole 20 mg', '30 minutes before breakfast.'], ['07:00', 'Amlodipine 5 mg', 'Every morning at the same time.'], ['20:00', 'Iron tablet', 'After dinner. Not with tea, coffee or milk.']];
-
-/* ---------- screens ---------- */
-const V = {};
-const nav = on => `<nav class="nav" aria-label="Main menu">
-  <button class="${on === 'home' ? 'on' : ''}" data-act="go" data-v="home">${ic(I.home)}Home</button>
-  <button class="${on === 'services' ? 'on' : ''}" data-act="go" data-v="services">${ic('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z')}Services</button>
-  <button class="fab" data-act="go" data-v="pass" aria-label="JKN card and QR"><span>${ic('M3 6h18v12H3zM3 10h18M7 15h4', '#fff', 26, 2)}</span></button>
-  <button class="${on === 'notifs' ? 'on' : ''}" data-act="go" data-v="notifs" style="position:relative">${ic(I.bell)}<span style="position:absolute;top:13px;left:50%;margin-left:6px;width:7px;height:7px;border-radius:4px;background:#E5484D"></span>Notifications</button>
-  <button class="${on === 'profile' ? 'on' : ''}" data-act="go" data-v="profile">${ic(I.user)}Profile</button></nav>`;
-V.home = () => {
-  const menu = [['Symptom check', 'check', I.plus, '#3FA34D', 1], ['Book a visit', 'book', I.cal, '#2F64D6', 1], ['My queue', 'queue', I.clock, '#2F64D6', 0], ['What is covered?', 'cover', I.shield, '#3FA34D', 0], ['My medicines', 'meds', I.pill, '#2F64D6', 0], ['More services', 'services', 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', '#3FA34D', 0]];
-  return `<div class="scr" style="background:linear-gradient(180deg,#E9F0FB 0,#F5F7FB 260px)"><div class="bd home" style="padding-top:56px;padding-bottom:34px;gap:16px">
-  <div style="display:flex;align-items:center;gap:10px">
-    <span data-act="go" data-v="profile" role="button" tabindex="0" aria-label="Profile" style="cursor:pointer;width:46px;height:46px;border-radius:23px;background:#fff;border:1px solid #D5DCE6;color:#2F64D6;font-weight:800;display:grid;place-items:center;flex:none;position:relative">RK<span style="position:absolute;right:-2px;bottom:-2px;width:16px;height:16px;border-radius:8px;background:#2F64D6;border:2px solid #fff;display:grid;place-items:center">${ic(I.check, '#fff', 9, 3.5)}</span></span>
-    <div style="flex:1"><div class="sub" style="font-size:13px">Good morning</div><div style="font-size:17px;font-weight:800;letter-spacing:.01em">RINA KUSUMA</div></div>
-    <span class="lang" style="margin:0">${ic(I.globe, '#4B5563', 13, 2)}EN</span>
-    <button data-act="go" data-v="help" style="min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #D5DCE6;background:#fff;font-size:13px;font-weight:600;color:#111827">Help ›</button>
-  </div>
-  <label style="display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:14px;border:1px solid #D5DCE6;background:#fff"><input placeholder="What do you need?" aria-label="Search services" data-k="homeq" style="flex:1;border:0;outline:0;font:15px 'Plus Jakarta Sans',sans-serif;background:transparent;color:#111827">${ic('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', '#4B5563', 20, 2)}</label>
-  <div style="border-radius:22px;padding:3px;background:linear-gradient(90deg,#4CAF50,#3D6FDB)">
-    <div style="display:flex;align-items:center;gap:8px;padding:8px 14px 10px;color:#fff;font-size:13px">${ic(I.info, '#fff', 16, 2.2)}<span>Membership status</span><span style="opacity:.7">•</span><b>Active · Class 2</b></div>
-    <div style="background:#fff;border-radius:19px;padding:18px 12px 14px;display:flex;flex-direction:column;gap:14px">
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 6px">${menu.map(m => `<button data-act="go" data-v="${m[1]}" style="border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;position:relative"><span style="width:52px;height:52px;border-radius:16px;background:${m[3] === '#2F64D6' ? '#E8F0FD' : '#E7F5E8'};display:grid;place-items:center">${ic(m[2], m[3], 26, 2)}</span>${m[4] ? `<span style="position:absolute;top:-4px;left:50%;margin-left:16px;font-size:10px;font-weight:800;color:#fff;background:#E5484D;border-radius:999px;padding:2px 6px">New</span>` : ''}<span style="font-size:13px;font-weight:600;line-height:1.3;color:#111827">${m[0]}</span></button>`).join('')}</div>
-      <div style="height:1px;background:#E3E8F0;margin:0 6px"></div>
-      <button data-act="go" data-v="queue" style="border:0;background:transparent;text-align:left;padding:0 6px;display:flex;flex-direction:column;gap:8px">
-        <span style="display:flex;justify-content:space-between;width:100%"><b style="font-size:16px">Your activity</b>${ic('M9 6l6 6-6 6', '#111827', 20, 2)}</span>
-        <span style="display:flex;align-items:center;gap:12px;width:100%;background:#F5F7FB;border-radius:14px;padding:10px 12px"><span style="text-align:center;flex:none"><b style="display:block;font-size:20px;color:#2F64D6;line-height:1.1">09:52</b><span style="font-size:10px;color:#6B7280">est. call</span></span><span style="font-size:13px;line-height:1.4;color:#374151"><b>Internal medicine, RS Mitra Sehat</b><br>Arrive 09:30–10:00 · 3 people ahead</span></span>
-      </button>
-    </div>
-  </div>
-  <button data-act="go" data-v="check" style="display:flex;gap:14px;align-items:center;text-align:left;padding:16px;border:0;border-radius:18px;background:#2F64D6;color:#fff">
-    <span style="width:46px;height:46px;border-radius:23px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none">${ic(I.spark, '#fff', 22, 1.8)}</span>
-    <span><b style="font-size:15px;display:block">Not feeling well?</b><span style="font-size:13px;color:#E6EEFF">Tell us in your own words. We'll tell you where to go and what to bring.</span></span>
-  </button>
-  <div style="display:flex;flex-direction:column;gap:10px"><b style="font-size:17px">Reminders</b>
-  <button data-act="go" data-v="reminders" style="display:flex;gap:12px;align-items:center;padding:14px 16px;border:1px solid #E3E8F0;border-radius:16px;background:#fff;text-align:left"><span style="flex:none;font-size:15px;font-weight:800;color:#2F64D6">20:00</span><span style="font-size:13px;color:#374151;line-height:1.45">Iron tablet after dinner. Not with tea or coffee.</span></button></div>
-  <div class="sub" style="text-align:center;font-size:11px">Team concept prototype, not an official BPJS Kesehatan app</div>
-  </div>${nav('home')}</div>`;
-};
-
-V.check = () => {
-  const c = S.ck, tree = TREES[treeOf(c.text)], total = 4 + tree.length;
-  if (c.step === 'result') return resultView();
-  if (c.step === 'prep') return prepView();
-  const n = c.step + 1, isFu = c.step >= 4;
-  const head = `<div class="top"><button class="ib" data-act="${c.step === 0 ? 'go' : 'ckback'}" data-v="${c.from || 'home'}" aria-label="Back">${ic(I.back)}</button><span class="ttl">Symptom check</span>${LANG}</div>
-  <div style="padding:2px 20px 0;display:flex;flex-direction:column;gap:6px"><div class="prog"><i style="width:${Math.round(n / (total + 1) * 100)}%"></i></div><span class="sub" style="font-weight:600">Question ${n} of ${total}${isFu ? ' · tailored to your answers' : ''}</span></div>`;
-  let body = '';
-  if (c.step === 0) {
-    body = `<h2 class="q">What is your main complaint?</h2><p class="mut" style="margin:0">Describe it in your own words: what you feel, where, and when it started.</p>
-    <label for="ckText" class="sub" style="font-weight:600;margin-bottom:-8px">Your complaint</label>
-    <textarea class="ta" id="ckText" data-k="text" rows="5" placeholder="e.g. My chest feels heavy since this morning">${esc(c.text)}</textarea>
-    ${c.err ? `<span class="err">${c.err}</span>` : ''}
-    <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px"><span class="sub" style="font-weight:700">Try a demo case</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip" data-act="case" data-v="1">Case 1: chest pain (ER)</button><button class="chip" data-act="case" data-v="2">Case 2: long cough (referral)</button></div></div>`;
-  } else if (c.step === 1) {
-    body = `<h2 class="q">How long have you had it?</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${DUR.map(d => `<button class="chip${c.dur === d[0] ? ' on' : ''}" data-act="dur" data-v="${d[0]}" style="min-height:48px">${d[1]}</button>`).join('')}</div>${c.err ? `<span class="err">${c.err}</span>` : ''}`;
-  } else if (c.step === 2) {
-    body = `<h2 class="q">How does it behave over time?</h2><div style="display:flex;flex-direction:column;gap:8px">${PAT.map(p => `<button class="opt${c.pat === p[0] ? ' on' : ''}" data-act="pat" data-v="${p[0]}">${tick(c.pat === p[0], 1)}${p[1]}</button>`).join('')}</div>${c.err ? `<span class="err">${c.err}</span>` : ''}`;
-  } else if (c.step === 3) {
-    body = `<h2 class="q">Any other complaints?</h2><p class="mut" style="margin:0">Choose all that apply.</p><div style="display:flex;flex-wrap:wrap;gap:8px">${chips(OTHER, v => c.other[v], 'other')}</div>
-    <label for="ckOther" class="sub" style="font-weight:600;margin-bottom:-8px">Anything else? (optional)</label><textarea class="ta" id="ckOther" data-k="otherText" rows="2" placeholder="e.g. my left hand feels tingly">${esc(c.otherText)}</textarea>`;
-  } else {
-    const q = tree[c.step - 4], f = c.fu[q.id] || (c.fu[q.id] = { opts: {}, other: '' });
-    body = `<span class="ai">${ic(I.spark, '#1E4FB8', 13, 2)}AI follow-up question</span><h2 class="q">${q.q}</h2><p class="mut" style="margin:0"><b style="color:#374151">Why we ask:</b> ${q.why}</p>`;
-    if (q.type === 'yn') {
-      body += `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${[['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']].map(o => `<button class="chip${f.yn === o[0] ? ' on' : ''}" data-act="yn" data-v="${o[0]}" style="min-height:50px;font-size:14px">${o[1]}</button>`).join('')}</div>`;
-      if (f.yn === 'yes' && q.opts.length) body += `<div class="fade" style="display:flex;flex-direction:column;gap:8px"><span class="h2">Which applies? <span style="font-weight:500;color:#6B7280">(choose one or more)</span></span>${q.opts.map(o => `<button class="opt${f.opts[o[0]] ? ' on' : ''}" data-act="fopt" data-v="${o[0]}">${tick(f.opts[o[0]])}${o[1]}</button>`).join('')}<label for="fuOther" class="sub" style="font-weight:600">Other</label><input class="ta" id="fuOther" data-k="fuOther" style="height:48px" placeholder="Type anything else" value="${esc(f.other || '')}"></div>`;
-    } else if (q.type === 'choice') {
-      body += `<div style="display:flex;flex-direction:column;gap:8px">${q.opts.map(o => `<button class="opt${f.choice === o[0] ? ' on' : ''}" data-act="fchoice" data-v="${o[0]}">${tick(f.choice === o[0], 1)}${o[1]}</button>`).join('')}</div>`;
-    } else {
-      body += `<div style="display:flex;flex-direction:column;gap:8px">${q.opts.map(o => `<button class="opt${f.opts[o[0]] ? ' on' : ''}" data-act="fopt" data-v="${o[0]}">${tick(f.opts[o[0]])}${o[1]}</button>`).join('')}<label for="fuOther" class="sub" style="font-weight:600">Other</label><input class="ta" id="fuOther" data-k="fuOther" style="height:48px" placeholder="Type anything else" value="${esc(f.other || '')}"></div>`;
-    }
-    if (c.err) body += `<span class="err">${c.err}</span>`;
-  }
-  const last = c.step === total - 1;
-  return `<div class="scr">${head}<div class="bd" style="gap:14px;padding-top:18px">${body}</div><div class="foot"><button class="btn" data-act="cknext">${last ? 'See my pre-assessment' : 'Next'}</button></div></div>`;
-};
-
-function resultView() {
-  const r = assess(), c = S.ck;
-  const ST = { er: ['#A3321F', '#FBE9E5', 'Emergency', 'Go to the ER now', 'Don\'t wait for an appointment. Emergency care is covered by JKN without a referral.'], urgent: ['#7A4B00', '#FCEFD0', 'Urgent', 'See a doctor today', 'Visit your primary clinic today. Go to the ER if the pain gets worse or spreads.'], ref: ['#2F64D6', '#E8F0FD', 'Clinic visit + referral', 'Visit your Faskes 1 within 1–3 days', 'Book Puskesmas Sukamaju for tests first. If you need a specialist, the doctor there issues a referral, then we suggest the hospital, doctor and time.'], clinic: ['#2F64D6', '#E8F0FD', 'Routine', 'Visit your clinic when convenient', 'Rest, drink plenty of water and see your primary clinic if it doesn\'t improve in 3 days.'] }[r.level];
-  const er = r.level === 'er';
-  return `<div class="scr"><div class="top"><button class="ib" data-act="ckback" aria-label="Back">${ic(I.back)}</button><span class="ttl">Your pre-assessment</span>${LANG}</div><div class="bd">
-  <span class="ai">${ic(I.spark, '#1E4FB8', 13, 2)}Generated from your ${4 + TREES[treeOf(c.text)].length} answers</span>
-  <div style="background:${ST[1]};border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px">
-    <span class="badge" style="align-self:flex-start;background:${ST[0]};color:#fff">${ST[2]}</span>
-    <div><div style="font-size:13px;font-weight:600;color:#374151">Most likely</div><div style="font-size:24px;font-weight:800;line-height:1.2;color:${ST[0]}">${r.title}</div><div style="font-size:13px;color:#374151">${r.sci}</div></div>
-    <div style="background:#fff;border-radius:14px;padding:12px 14px"><b style="font-size:15px">Recommended: ${ST[3]}</b><div style="font-size:13px;line-height:1.5;color:#374151;margin-top:2px">${ST[4]}</div></div>
-    ${er ? `<a class="btn" href="tel:119" style="background:#A3321F">${ic(I.phone, '#fff', 18, 2)} Call 119 (ambulance)</a>
-    <div style="background:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">${ic(I.pin, '#A3321F', 20, 2)}<div style="flex:1"><b style="font-size:14px">Nearest ER: RS Mitra Sehat</b><div class="sub">3.2 km · about 9 min by car · open 24 hours</div></div></div>` : ''}
-  </div>
-  <div class="card" style="display:flex;flex-direction:column;gap:8px"><span class="h2">Why we think so</span>${r.why.map(w => `<div class="row" style="font-size:13px">${ic(I.check, '#2F64D6', 16, 2.6)}<span>${w}</span></div>`).join('')}</div>
-  ${er ? `<div class="card" style="display:flex;flex-direction:column;gap:8px"><span class="h2">While you get help</span>${['Stop what you are doing and sit or lie down.', 'Don\'t drive yourself. Call 119 or ask someone to take you.', 'Bring your JKN card and the list of medicines you take.', 'Unlock your door and stay where people can find you.'].map(t => `<div class="row" style="font-size:13px">${ic(I.info, '#A3321F', 16, 2.2)}<span>${t}</span></div>`).join('')}</div>` : ''}
-  <div style="display:flex;flex-direction:column;gap:8px"><span class="h2">Similar conditions to rule out</span>${r.similar.map(s => `<div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:14px">${s[0]}</b><span class="badge" style="background:${LV[s[1]][1]};color:${LV[s[1]][2]}">${LV[s[1]][0]}</span></div><span class="sub" style="font-size:13px;line-height:1.45">${s[2]}</span>${s[3] && P[s[3]] && !er ? `<button class="btn o sm" data-act="prep" data-v="${s[3]}" style="align-self:flex-start">What to prepare</button>` : ''}</div>`).join('')}</div>
-  <span class="mut" style="font-size:12px">This is an AI pre-assessment, not a diagnosis. ${er ? 'The ER doctor' : 'Your doctor'} confirms after examining you. Your answers are sent with your visit so you don't have to repeat them.</span>
-  </div>
-  <div class="foot" style="flex-direction:column;gap:8px">${er
-    ? `<button class="btn" data-act="sendEr" style="${c.sent ? 'background:#3FA34D' : ''}">${c.sent ? 'Summary sent to RS Mitra Sehat ER' : 'Send my answers to the ER'}</button>`
-    : r.cond ? `<button class="btn" data-act="go" data-v="fslot">Book at Puskesmas Sukamaju (Faskes 1)</button><button class="btn o" data-act="prep" data-v="${r.cond}" style="height:44px">What to prepare</button>`
-    : `<button class="btn" data-act="go" data-v="fslot">Book at Puskesmas Sukamaju (Faskes 1)</button>`}</div></div>`;
-}
-
-function prepView() {
-  const p = P[S.cond], li = (arr, d, c) => arr.map(t => `<div class="row">${ic(d, c, 18, 2.4)}<span>${t}</span></div>`).join('');
-  return `<div class="scr"><div class="top"><button class="ib" data-act="toResult" aria-label="Back">${ic(I.back)}</button><span class="ttl">Getting ready</span>${LANG}</div><div class="bd" style="gap:16px">
-  <div><div class="sub" style="font-weight:600;font-size:13px">If it turns out to be</div><div style="font-size:22px;font-weight:800;line-height:1.25">${p[0]}</div></div>
-  <div style="background:#E8F0FD;border-radius:16px;padding:14px 16px"><div style="font-size:13px;font-weight:700;color:#2F64D6">Where to go first</div><div style="font-size:14px;line-height:1.5">${p[2]}</div></div>
-  <div style="display:flex;flex-direction:column;gap:8px"><span class="h2">Covered by BPJS</span>${li(p[3], I.check, '#2F64D6')}</div>
-  <div style="display:flex;flex-direction:column;gap:8px"><span class="h2">You may pay for</span>${li(p[4], I.info, '#B4690E')}</div>
-  <div class="card" style="display:flex;flex-direction:column;gap:10px"><span class="h2">What to bring and do</span>${p[5].map(t => `<label class="row" style="cursor:pointer"><input type="checkbox" style="width:20px;height:20px;accent-color:#2F64D6;flex:none;margin:1px 0 0"><span>${t}</span></label>`).join('')}</div>
-  <div><div style="font-size:14px;font-weight:700;color:#A3321F">Go to the ER straight away if</div><div class="mut" style="color:#374151">${p[6]}</div></div>
-  </div><div class="foot"><button class="btn" data-act="go" data-v="fslot">Book at Puskesmas Sukamaju</button></div></div>`;
-}
-
-const spec = () => S.cond === 'tb' ? ['Pulmonology (lung specialist)', 'Sp.P', 'Pulmonology'] : ['Internal medicine', 'Sp.PD', 'Internal medicine'];
-const doc = i => HOSP[i][1].split(',')[0] + ', ' + spec()[1];
-const FS = ['07:30', '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00'], FL = [0, 1, 3, 2, 4, 3, 5, 4];
-const DAYS = ['Today, Wed 9', 'Thu 10', 'Fri 11'];
-const flowSteps = n => `<div style="display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700">${['Faskes 1', 'Screening', 'Time'].map((t, i) => `<span style="display:flex;align-items:center;gap:6px;color:${i <= n ? '#2F64D6' : '#6B7280'}"><span style="width:22px;height:22px;border-radius:11px;display:grid;place-items:center;background:${i < n ? '#2F64D6' : i === n ? '#E8F0FD' : '#EEF1F6'}">${i < n ? ic(I.check, '#fff', 12, 3) : i + 1}</span>${t}</span>`).join('<span style="flex:1;height:2px;background:#E3E8F0"></span>')}</div>`;
-
-V.book = () => {
-  const ref = S.bk.ref, b = S.bk;
-  const sheet = `<button class="scrim" data-act="sheet" data-v="0" aria-label="Close"></button>
-  <div class="sheet" role="dialog" aria-label="Choose the type of care">
-    <span style="align-self:center;width:40px;height:5px;border-radius:3px;background:#D5DCE6"></span>
-    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">Where do you need care?</b><button class="ib" data-act="sheet" data-v="0" aria-label="Close" style="background:#EEF1F6;width:36px;height:36px">${ic('M6 6l12 12M18 6L6 18', '#111827', 18, 2.2)}</button></div>
-    <button class="kind" data-act="pickKind" data-v="fktp"><span class="kic" style="background:#E8F0FD">${ic(I.plus, '#2F64D6', 22, 1.9)}</span><span style="display:flex;flex-direction:column;gap:4px"><b style="font-size:15px">Primary care · Faskes 1</b><span style="font-size:13px;color:#374151;line-height:1.45">Puskesmas, clinic or family doctor. Start here for most complaints, no referral needed.</span><span class="badge" style="align-self:flex-start;background:#E8F0FD;color:#1E4FB8">Yours: Puskesmas Sukamaju</span></span></button>
-    <button class="kind" data-act="pickKind" data-v="hosp"><span class="kic" style="background:#EEF4FF">${ic('M4 21V7l8-4 8 4v14M9 21v-5h6v5M10 9h4M12 7v4', '#1E4FB8', 22, 1.9)}</span><span style="display:flex;flex-direction:column;gap:4px"><b style="font-size:15px">Advanced care · Hospital (FKRTL)</b><span style="font-size:13px;color:#374151;line-height:1.45">Specialists at a hospital. You need a referral from your Faskes 1 doctor first.</span><span class="badge" style="align-self:flex-start;background:${ref ? '#E8F0FD' : '#FCEFD0'};color:${ref ? '#1E4FB8' : '#7A4B00'}">${ref ? 'Referral ready' : 'Referral needed'}</span></span></button>
-    <div class="row" style="font-size:13px;color:#3B2A26;background:#FBE9E5;border-radius:12px;padding:10px 12px">${ic(I.info, '#A3321F', 18, 2.2)}<span><b>Emergency?</b> Go straight to any ER or call 119. No referral needed.</span></div>
-  </div>`;
-  return `<div class="scr">${top('Book a visit', 'Your bookings')}<div class="bd">
-  <span class="h2">Upcoming</span>
-  ${b.booked ? `<button class="card" data-act="go" data-v="pass" style="text-align:left;display:flex;flex-direction:column;gap:4px"><span class="badge" style="background:#E8F0FD;color:#1E4FB8">Faskes 1</span><b style="font-size:15px">General clinic · Puskesmas Sukamaju</b><span class="sub">dr. Maya Lestari · ${DAYS[b.day]} · ${FS[fsIdx()]}</span></button>` : ''}
-  ${b.hbooked ? `<button class="card" data-act="go" data-v="pass" style="text-align:left;display:flex;flex-direction:column;gap:4px"><span class="badge" style="background:#EEF4FF;color:#1E4FB8">Hospital · referral</span><b style="font-size:15px">${spec()[2]} · ${HOSP[S.hosp][0]}</b><span class="sub">${doc(S.hosp)} · Wed ${HRS[S.slot]}:00</span></button>` : ''}
-  ${!b.booked && !b.hbooked ? `<div class="card mut" style="text-align:center">No bookings yet.</div>` : ''}
-  <button class="btn" data-act="sheet" data-v="1">New booking</button>
-  <div class="card" style="background:#EEF4FF;border-color:#EEF4FF;display:flex;flex-direction:column;gap:8px"><b style="font-size:14px;color:#1E4FB8">How care works with JKN</b>
-  ${[['1', 'Start at your Faskes 1', 'Puskesmas Sukamaju sees you first.'], ['2', 'The doctor decides', 'Treated there, or referred if a specialist is needed.'], ['3', 'Hospital specialist', 'Book the hospital here with your referral.']].map(x => `<div class="row" style="font-size:13px"><span style="width:22px;height:22px;border-radius:11px;background:#1E4FB8;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none">${x[0]}</span><span><b>${x[1]}.</b> ${x[2]}</span></div>`).join('')}</div>
-  </div>${S.sheet ? sheet : ''}</div>`;
-};
-
-V.fktp = () => {
-  const done = S.ck.done, r = done ? assess() : null;
-  return `<div class="scr">${top('Faskes 1', 'Your primary clinic', 'book')}<div class="bd">
-  ${flowSteps(0)}
-  <div class="card" style="display:flex;flex-direction:column;gap:10px">
-    <span class="badge" style="align-self:flex-start;background:#E8F0FD;color:#1E4FB8">Assigned on your JKN card</span>
-    <div><b style="font-size:18px">Puskesmas Sukamaju</b><div class="sub" style="font-size:13px">Jl. Merdeka No. 12, Kec. Sukamaju</div></div>
-    ${[[I.pin, '1.4 km from home · about 6 min by motorbike'], [I.clock, 'Mon–Thu 07:30–14:00 · Fri 07:30–11:00 · Sat 07:30–12:00'], [I.user, 'GPs on duty today: dr. Maya Lestari, dr. Hendra Wijaya'], [I.plus, 'General clinic, dental, mother and child, basic lab, TB programme']].map(x => `<div class="row" style="font-size:13px">${ic(x[0], '#2F64D6', 18, 2)}<span>${x[1]}</span></div>`).join('')}
-    <span class="sub">You can change your Faskes 1 after 3 months with the same one.</span>
-  </div>
-  <span class="h2">Next: a quick screening</span>
-  ${done ? `<div class="card" style="display:flex;flex-direction:column;gap:6px;background:#E8F0FD;border-color:#E8F0FD"><span class="sub" style="font-weight:700;color:#1E4FB8">Screening done</span><b style="font-size:15px">${r.title}</b><span style="font-size:13px;color:#374151">Your answers go to the doctor with your booking.</span><button class="btn o sm" data-act="startScreen" style="align-self:flex-start">Redo screening</button></div>`
-    : `<p class="mut" style="margin:0">A few questions about how you feel, so the clinic can prepare and prioritise your visit. About 2 minutes.</p>`}
-  </div><div class="foot">${done ? `<button class="btn" data-act="go" data-v="fslot">Continue: choose a time</button>` : `<button class="btn" data-act="startScreen">Start screening</button>`}</div></div>`;
-};
-function fsIdx() { if (S.bk.fs != null) return S.bk.fs; return FL.findIndex(x => x > 0); }
-
-V.fslot = () => {
-  if (!S.ck.done) return `<div class="scr">${top('Choose a time', 'Puskesmas Sukamaju', 'fktp')}<div class="bd">${flowSteps(1)}<div class="card mut">Do the quick screening first, so the clinic knows why you're coming.</div></div><div class="foot"><button class="btn" data-act="startScreen">Start screening</button></div></div>`;
-  const r = assess(), pri = r.level === 'ref' || r.level === 'urgent', fs = fsIdx();
-  return `<div class="scr">${top('Choose a time', 'Puskesmas Sukamaju', 'fktp')}<div class="bd">
-  ${flowSteps(2)}
-  <div class="card" style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="sub" style="font-weight:700">Screening attached</span><span class="badge" style="background:${pri ? '#FCEFD0' : '#E8F0FD'};color:${pri ? '#7A4B00' : '#1E4FB8'}">${pri ? 'Priority' : 'Routine'}</span></div><b style="font-size:15px">${r.title}</b><span style="font-size:13px;color:#374151">The doctor reads your answers before you arrive.</span></div>
-  <div style="display:flex;flex-direction:column;gap:8px"><span class="h2">Day</span><div style="display:flex;gap:8px;flex-wrap:wrap">${DAYS.map((d, i) => `<button class="chip${S.bk.day === i ? ' on' : ''}" data-act="fday" data-v="${i}">${d}</button>`).join('')}</div></div>
-  <div class="card" style="padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center"><div><b style="font-size:14px">General clinic (Poli Umum)</b><div class="sub">dr. Maya Lestari · GP</div></div><span class="sub" style="font-weight:600">Picked from your screening</span></div>
-  <div style="display:flex;flex-direction:column;gap:8px"><span class="h2">Time <span style="font-weight:500;color:#6B7280">· places left</span></span>
-  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">${FS.map((t, i) => { const full = !FL[i], on = fs === i; return `<button data-act="fslotPick" data-v="${i}" ${full ? 'disabled' : ''} style="min-height:54px;border-radius:10px;border:1.5px solid ${on ? '#2F64D6' : '#E3E8F0'};background:${full ? '#EEF1F6' : on ? '#2F64D6' : '#fff'};color:${full ? '#6B7280' : on ? '#fff' : '#111827'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:${full ? 'not-allowed' : 'pointer'}"><b style="font-size:13px">${t}</b><span style="font-size:11px">${full ? 'Full' : FL[i] + ' left'}</span></button>`; }).join('')}</div>
-  ${pri ? `<span style="font-size:12px;color:#7A4B00;background:#FCEFD0;border-radius:10px;padding:8px 10px;line-height:1.45">Because of your screening we suggest the earliest free time. You can still pick another.</span>` : ''}</div>
-  </div><div class="foot" style="flex-direction:column;gap:6px"><span class="sub">Puskesmas Sukamaju · ${DAYS[S.bk.day]} · ${FS[fs]}</span><button class="btn" data-act="bookF">Book this time</button></div></div>`;
-};
-
-V.hosp = () => {
-  if (!S.bk.ref) return `<div class="scr">${top('Hospital visit', 'Advanced care (FKRTL)', 'book')}<div class="bd">
-  <div class="card" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><span class="badge" style="background:#FCEFD0;color:#7A4B00">Referral needed</span><b style="font-size:18px;line-height:1.3">You don't have an active referral yet</b><span style="font-size:14px;line-height:1.5;color:#374151">Hospital specialists need a referral from your Faskes 1 doctor. Book a visit at Puskesmas Sukamaju first. If the doctor can't treat you there, they issue a referral and it appears here.</span></div>
-  <div class="row" style="font-size:13px;color:#3B2A26;background:#FBE9E5;border-radius:12px;padding:10px 12px">${ic(I.info, '#A3321F', 18, 2.2)}<span><b>Emergency?</b> The ER doesn't need a referral. Call 119.</span></div>
-  </div><div class="foot"><button class="btn" data-act="go" data-v="fktp">Book Faskes 1 first</button></div></div>`;
-  const h = HOSP[S.hosp], s = S.slot, sp = spec();
-  return `<div class="scr">${top('Hospital visit', 'Using your Faskes 1 referral', 'book')}<div class="bd">
-  <div class="card" style="padding:12px 14px"><div style="font-size:12px;font-weight:700;color:#2F64D6">ACTIVE REFERRAL · from dr. Maya Lestari, Puskesmas Sukamaju</div><b style="font-size:14px">${sp[0]}</b><div class="sub">No. 0123B0040126P000123 · valid until 9 Mar 2027</div></div>
-  <div><div class="h2">Hospitals for your referral</div><div class="sub" style="line-height:1.45;margin-top:2px">Ranked by the services available, doctor schedules, distance from home and usual waiting time.</div></div>
-  ${HOSP.map((x, i) => `<button class="sel${S.hosp === i ? ' on' : ''}" data-act="hosp" data-v="${i}"><span style="display:flex;justify-content:space-between;gap:8px;width:100%"><b style="font-size:14px">${x[0]}</b><span class="badge" style="background:${i ? '#EEF1F6' : '#E8F0FD'};color:${i ? '#4B5563' : '#1E4FB8'}">${x[5]}</span></span><span class="sub">${doc(i)}</span><span style="display:flex;gap:14px;font-size:12px;color:#374151"><span>${x[2]}</span><span>Wait ~${x[3]}</span><span>${x[4]}</span></span></button>`).join('')}
-  <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between"><b style="font-size:14px">Wed, 16 Dec · places left</b><span class="sub">per hour</span></div>
-  <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">${HRS.map((hr, i) => { const full = !LEFT[i], on = s === i; return `<button data-act="slot" data-v="${i}" ${full ? 'disabled' : ''} style="min-height:54px;border-radius:10px;border:1.5px solid ${on ? '#2F64D6' : '#E3E8F0'};background:${full ? '#EEF1F6' : on ? '#2F64D6' : '#fff'};color:${full ? '#6B7280' : on ? '#fff' : '#111827'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:${full ? 'not-allowed' : 'pointer'}"><b style="font-size:12px">${hr}:00</b><span style="font-size:11px">${full ? 'Full' : LEFT[i] + ' left'}</span></button>`; }).join('')}</div>
-  <span style="font-size:12px;color:#374151;line-height:1.45">08:00–09:00 is usually full. Arriving at ${HRS[s]}:00, people usually wait ${s < 4 ? '20–30' : '10–20'} minutes.</span></div>
-  </div><div class="foot" style="flex-direction:column;gap:6px"><span class="sub">${h[0]} · Wed 16 Dec ${HRS[s]}:00–${HRS[s]}:30</span><button class="btn" data-act="bookH">Book this time</button></div></div>`;
-};
-
-V.pass = () => {
-  let q = '';
-  for (let r = 0; r < 21; r++) for (let c = 0; c < 21; c++) {
-    const f = (a, b) => a < 7 && b < 7 && (a === 0 || a === 6 || b === 0 || b === 6 || (a > 1 && a < 5 && b > 1 && b < 5));
-    const on = r < 7 && c < 7 ? f(r, c) : r < 7 && c > 13 ? f(r, c - 14) : r > 13 && c < 7 ? f(r - 14, c) : ((r * 7 + c * 13 + r * c) % 5) < 2;
-    if (on) q += `<rect x="${c}" y="${r}" width="1" height="1"/>`;
-  }
-  const F = S.bk.kind === 'fktp', H = HOSP[S.hosp], fs = fsIdx();
-  const time = F ? `${FS[fs]} – ${FS[Math.min(fs + 1, 7)] === FS[fs] ? '11:30' : FS[fs + 1]}` : `${HRS[S.slot]}:00 – ${HRS[S.slot]}:30`;
-  const date = F ? DAYS[S.bk.day].replace('Today, ', '') + ' December 2026' : 'Wed 16 December 2026';
-  const info = F ? [['Clinic', 'Puskesmas Sukamaju'], ['Service', 'General clinic (Poli Umum)'], ['Doctor', 'dr. Maya Lestari'], ['Queue no.', 'A-07']] : [['Hospital', H[0]], ['Clinic', spec()[2] + ' · Floor 2'], ['Doctor', doc(S.hosp)], ['Queue no.', 'B-14']];
-  const docs = F ? ['Membership active, contributions paid', 'Screening answers sent to the doctor', 'No referral needed at Faskes 1'] : ['Valid Faskes 1 referral (until 9 Mar 2027)', 'Membership active, contributions paid', 'Faskes 1 notes and screening sent to the specialist'];
-  return `<div class="scr" style="background:linear-gradient(160deg,#4CAF50 0,#3D6FDB 45%,#2F64D6 100%);color:#fff"><div class="top"><button class="ib" data-act="back" data-v="book" aria-label="Back">${ic(I.back, '#fff')}</button><div><div class="ttl">Entry pass</div><div style="font-size:12px;color:#D6E4FF">${F ? 'Faskes 1 visit' : 'Hospital visit with referral'}</div></div>${LANG}</div>
-  <div class="bd"><div style="background:#fff;color:#111827;border-radius:22px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px">
-  <div style="text-align:center"><div class="sub" style="font-size:13px">Arrive between</div><div style="font-size:28px;font-weight:800;color:#2F64D6">${time}</div><b style="font-size:13px">${date}</b></div>
-  <svg viewBox="-1 -1 23 23" width="184" height="184" role="img" aria-label="Check-in QR code (sample)" style="border:1px solid #E3E8F0;border-radius:12px;padding:8px" fill="#111827">${q}</svg>
-  <span class="mut" style="text-align:center;font-size:12px">${F ? 'Scan at the registration kiosk. No paper forms.' : 'Scan at the kiosk by the clinic. Your eligibility letter (SEP) is created as you scan.'}</span>
-  <div style="width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:12px;border-top:1px dashed #D5DCE6;padding-top:12px">${info.map(x => `<div><div class="sub">${x[0]}</div><b>${x[1]}</b></div>`).join('')}</div></div>
-  <div style="background:#fff;color:#111827;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px"><b style="font-size:14px">Your documents are ready</b>${docs.map(t => `<div class="row" style="align-items:center;font-size:13px"><span style="width:24px;height:24px;border-radius:12px;background:#E8F0FD;display:grid;place-items:center;flex:none">${ic(I.check, '#1E4FB8', 14, 3)}</span>${t}</div>`).join('')}</div>
-  <button class="btn" data-act="go" data-v="queue" style="background:#fff;color:#2F64D6;flex:none">See my queue</button></div></div>`;
-};
-
-const FSTEPS = [['Arrive and scan QR', 'Registration kiosk, Puskesmas Sukamaju', '07:58', 'Please scan your QR', 'Scan your QR at the registration kiosk.', '08:00'], ['Vital signs', 'A nurse checks blood pressure, weight and temperature', '08:06', 'Head to the nurse station', 'A nurse checks your vital signs.', '08:05'], ['See the GP', 'dr. Maya Lestari · 2 people ahead', '08:31', 'Waiting for the doctor', '2 more people before you.', '08:20'], ['Doctor\'s decision', 'Treat here, or refer you to a hospital specialist', '08:33', 'Talking with the doctor', 'The doctor reviews your screening and examines you.', '08:30'], ['Tests or medicine', 'Basic lab or pharmacy counter', '08:50', 'Tests and medicine', 'Sputum pot and medicine from the counter.', '08:45'], ['Done', 'Referral or follow-up appears in the app', '08:55', 'Visit complete', 'Your next steps are in the app.', 'Done']];
-V.queue = () => {
-  const F = S.bk.kind === 'fktp', ST = F ? FSTEPS : STEPS, c = S.cur, h = ST[Math.min(c, 5)], sp = spec();
-  const refCard = !F ? '' : S.bk.ref
-    ? `<div class="card fade" style="background:#E8F0FD;border-color:#E8F0FD;display:flex;flex-direction:column;gap:8px"><span class="badge" style="align-self:flex-start;background:#2F64D6;color:#fff">New referral</span><b style="font-size:16px">dr. Maya Lestari referred you to ${sp[0]}</b><span style="font-size:13px;color:#374151;line-height:1.45">Issued in P-Care · No. 0123B0040126P000123 · valid 90 days. We already matched hospitals, doctors and times for you.</span><button class="btn" data-act="go" data-v="hosp" style="height:46px">Book hospital with this referral</button></div>`
-    : `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b style="font-size:14px">After your consultation</b><span style="font-size:13px;color:#374151;line-height:1.45">If the doctor can treat you here, you get medicine and a follow-up. If you need a specialist, the doctor issues a referral and it appears here.</span><button class="btn o sm" data-act="refer" style="align-self:flex-start">Demo: doctor issues a referral</button></div>`;
-  return `<div class="scr">${top('My queue', F ? 'Puskesmas Sukamaju · Faskes 1' : 'From arrival to medicine in hand')}<div class="bd">
-  <div style="background:linear-gradient(110deg,#4CAF50,#3D6FDB 55%);color:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:700;color:#fff;opacity:.85">RIGHT NOW</span><b style="font-size:20px">${h[3]}</b><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px"><span style="font-size:13px;color:#E6EEFF;line-height:1.4">${h[4]}</span><span style="text-align:right;flex:none"><span style="display:block;font-size:11px;color:#D6E4FF">Estimate</span><b style="font-size:26px">${h[5]}</b></span></div></div>
-  ${refCard}
-  <div class="card" style="padding:14px 14px 4px">${ST.map((x, i) => { const done = i < c || c > 5, now = i === c; return `<div style="display:flex;gap:12px;min-height:62px"><div style="display:flex;flex-direction:column;align-items:center;width:26px;flex:none"><span style="width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:12px;font-weight:700;background:${done ? '#3FA34D' : now ? '#1E4FB8' : '#EEF1F6'};color:${done || now ? '#fff' : '#6B7280'}">${done ? ic(I.check, '#fff', 14, 3) : i + 1}</span><span style="flex:1;width:2px;background:${i === 5 ? 'transparent' : done ? '#3FA34D' : '#E3E8F0'}"></span></div><div style="flex:1;padding-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">${x[0]}</b><span style="font-size:12px;font-weight:600;color:${done ? '#2F64D6' : now ? '#1E4FB8' : '#6B7280'};white-space:nowrap">${done ? 'Done ' + x[2] : now ? 'Now' : 'Next'}</span></div><div class="sub" style="line-height:1.4">${x[1]}</div></div></div>`; }).join('')}</div>
-  <div style="background:#EEF4FF;border-radius:14px;padding:12px 14px"><b style="font-size:13px;color:#1E4FB8">Why can the time change?</b><div style="font-size:12px;color:#374151;line-height:1.45">We estimate from today's clinic pace and the number of people ahead of you. You get a notification 10 minutes before your turn.</div></div>
-  </div><div class="foot"><button class="btn" data-act="qreset" style="width:auto;padding:0 18px;background:#fff;color:#111827;border:1.5px solid #D5DCE6">Reset</button><button class="btn" data-act="qnext">Demo: next step</button></div></div>`;
-};
-
-V.cover = () => {
-  const d = COVER[S.cover];
-  return `<div class="scr">${top('What is covered?', 'Check before your visit')}<div class="bd">
-  <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Search an illness or service<input id="cq" type="search" placeholder="e.g. TB, blood pressure, emergency" style="height:46px;border-radius:12px;border:1.5px solid #D5DCE6;padding:0 14px;font:16px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#111827"></label>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">${chips([['tb', 'TB'], ['ht', 'High blood pressure'], ['er', 'Emergency']], v => S.cover === v, 'cover')}</div>
-  <div style="background:#2F64D6;color:#fff;border-radius:16px;padding:14px 16px"><b style="font-size:16px">${d[0]}</b><div style="font-size:13px;color:#E6EEFF;line-height:1.45">${d[1]}</div></div>
-  ${d[2].map((items, i) => `<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:8px"><span class="badge" style="align-self:flex-start;background:${GRP[i][1]};color:${GRP[i][2]}">${GRP[i][0]}</span>${items.map(t => `<div class="row" style="font-size:13px"><span style="color:${GRP[i][3]};font-weight:800">•</span><span>${t}</span></div>`).join('')}</div>`).join('')}
-  <span class="mut" style="font-size:12px">A summary so there are no surprises at the cashier. Final decisions follow current regulations and the facility's checks.</span></div></div>`;
-};
-
-V.meds = () => {
-  const r = S.redeemed, PK = [['RS Mitra Sehat pharmacy', 'Counter B, ground floor · right after your visit', 'Ready ~10:45 · queue ~15 min'], ['Apotek Sehat Sentosa (partner)', '1.1 km from home · open 08:00–21:00', 'Ready tomorrow from 10:00']];
-  return `<div class="scr">${top('My medicines', 'From your doctor straight to the pharmacy')}<div class="bd">
-  <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">E-prescription · 9 Dec 2026</b><span class="badge" style="background:${r ? '#E8F0FD' : '#FCEFD0'};color:${r ? '#1E4FB8' : '#7A4B00'}">${r ? 'Collected' : 'Not collected'}</span></div><span class="sub">dr. Andi Pratama, Sp.PD · RS Mitra Sehat</span>
-  ${MEDS.map(m => `<div style="border-top:1px solid #EEF1F6;padding-top:8px"><div style="font-size:14px;font-weight:600">${m[0]}</div><div style="font-size:12px;color:#374151;line-height:1.4">${m[1]}</div></div>`).join('')}</div>
-  <span class="h2">Where will you collect?</span>
-  ${PK.map((x, i) => `<button class="sel${S.pick === i ? ' on' : ''}" data-act="pick" data-v="${i}" ${r ? 'disabled' : ''}><b style="font-size:14px">${x[0]}</b><span class="sub">${x[1]}</span><span style="font-size:12px;font-weight:600;color:#1E4FB8">${x[2]}</span></button>`).join('')}
-  <div style="background:#FCEFD0;border-radius:14px;padding:12px 14px" class="row">${ic(I.shield, '#7A4B00', 20, 2)}<span style="font-size:12px;color:#4A3000;line-height:1.45">This prescription can be collected once. After that, no other pharmacy can fill it, so prescription-only drugs can't be bought again without a new prescription.</span></div>
-  </div><div class="foot"><button class="btn" data-act="redeem">${r ? 'Collected · reset demo' : 'Demo: collect medicine'}</button></div></div>`;
-};
-
-V.reminders = () => {
-  const n = Object.values(S.taken).filter(Boolean).length;
-  const NX = [['Internal medicine check-up', '5 Jan 2027', 'Morning slots usually fill fast. Booking opens 29 Dec.', 'Choose a time', 'hosp'], ['Refill your regular medicine', 'In 7 days', '7 amlodipine tablets left. Collect at a partner pharmacy near home.', 'Arrange pickup', 'meds'], ['Routine blood test', 'Mar 2027', 'Your doctor suggests every 3 months to track your treatment.', 'See coverage', 'cover']];
-  return `<div class="scr">${top('Reminders', 'Medicines, check-ups and next steps')}<div class="bd">
-  <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="h2">Today's medicines</span><span style="font-size:12px;font-weight:600;color:#2F64D6">${n} of 3 taken</span></div>
-  ${DOSES.map((d, i) => { const on = !!S.taken[i]; return `<div class="card" style="padding:12px 14px;display:flex;gap:12px;align-items:flex-start"><b style="font-size:14px;color:#2F64D6;width:44px;flex:none;padding-top:2px">${d[0]}</b><div style="flex:1"><b style="font-size:14px">${d[1]}</b><div style="font-size:12px;color:#374151;line-height:1.4">${d[2]}</div></div><button data-act="dose" data-v="${i}" aria-pressed="${on}" aria-label="${on ? 'Mark as not taken' : 'Mark as taken'}" style="width:44px;height:44px;border-radius:22px;flex:none;display:grid;place-items:center;border:1.5px solid ${on ? '#3FA34D' : '#D5DCE6'};background:${on ? '#3FA34D' : '#fff'}">${ic(I.check, on ? '#fff' : '#C3CBD6', 18, 3)}</button></div>`; }).join('')}
-  <span class="h2" style="padding-top:4px">Coming up</span>
-  ${NX.map(x => `<div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">${x[0]}</b><span style="font-size:12px;font-weight:600;color:#7A4B00;white-space:nowrap">${x[1]}</span></div><span class="sub" style="line-height:1.4">${x[2]}</span><button data-act="go" data-v="${x[4]}" style="align-self:flex-start;min-height:36px;border:0;background:transparent;padding:0;font-size:13px;font-weight:700;color:#2F64D6">${x[3]}</button></div>`).join('')}
-  </div></div>`;
-};
-
-
-/* ---------- more screens ---------- */
-const row = (icon, t, sub, v, right = '', tint = '#E8F0FD', col = '#2F64D6') => `<button class="lrow" data-act="go" data-v="${v}"><span class="kic" style="width:40px;height:40px;background:${tint}">${ic(icon, col, 20, 2)}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">${t}</b>${sub ? `<span class="sub" style="font-size:12px;line-height:1.4">${sub}</span>` : ''}</span>${right}${ic('M9 6l6 6-6 6', '#9AA3B2', 18, 2)}</button>`;
-const sw = (on, act, v, label) => `<button class="sw${on ? ' on' : ''}" role="switch" aria-checked="${on}" aria-label="${label}" data-act="${act}" data-v="${v}"><i></i></button>`;
-const I2 = { hist: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2', lab: 'M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10', bill: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6', fam: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5.5', card: 'M3 6h18v12H3zM3 10h18M7 15h4', wallet: 'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3zM3 7l12-4v4M16 13h2', swap: 'M7 7h13l-4-4M17 17H4l4 4', heart: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z', help: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01', chat: 'M4 5h16v11H9l-5 4z', lock: 'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3', ref: 'M5 12h14M13 6l6 6-6 6' };
-const VISITS = {
-  v1: { date: '2 Dec 2026', place: 'Puskesmas Sukamaju', kind: 'Faskes 1', doctor: 'dr. Maya Lestari', reason: 'Routine blood pressure check', dx: 'High blood pressure, controlled', code: 'I10', vit: [['Blood pressure', '138/86 mmHg'], ['Pulse', '78 / min'], ['Weight', '62 kg'], ['Temperature', '36.6 °C']], notes: 'Your blood pressure is slightly above target. Keep taking amlodipine every morning, use less salt, and walk 30 minutes a day.', meds: ['Amlodipine 5 mg · 1 every morning · 30 tablets'], tests: [], next: 'Blood pressure check in 1 month at Puskesmas Sukamaju', claim: 'cap' },
-  v2: { date: '18 Nov 2026', place: 'RS Mitra Sehat', kind: 'Hospital · referral', doctor: 'dr. Andi Pratama, Sp.PD', reason: 'Referred for tiredness and stomach pain', dx: 'Iron-deficiency anaemia; gastritis', code: 'D50.9 · K29.7', vit: [['Blood pressure', '132/84 mmHg'], ['Pulse', '88 / min'], ['Weight', '61 kg'], ['Temperature', '36.8 °C']], notes: 'Your blood test shows low iron. Take an iron tablet after dinner, never with tea or coffee. Omeprazole protects your stomach. Repeat the blood test in about 6 weeks.', meds: ['Iron tablets · 1 after dinner · 30 tablets', 'Omeprazole 20 mg · before breakfast · 14 capsules'], tests: ['Complete blood count', 'Ferritin'], next: 'Control visit 5 Jan 2027, internal medicine', claim: 'paid' },
-  v3: { date: '3 Nov 2026', place: 'Puskesmas Sukamaju', kind: 'Faskes 1', doctor: 'dr. Hendra Wijaya', reason: 'Tiredness and dizziness for 3 weeks', dx: 'Suspected anaemia, referred to a specialist', code: 'D64.9', vit: [['Blood pressure', '128/82 mmHg'], ['Pulse', '92 / min'], ['Weight', '61 kg'], ['Temperature', '36.7 °C']], notes: 'Your tiredness may come from low blood count. I am referring you to an internal medicine specialist for blood tests.', meds: [], tests: ['Haemoglobin (rapid test)'], next: 'Referral to internal medicine, RS Mitra Sehat (valid 90 days)', claim: 'cap' }
-};
-const LABS = [['Haemoglobin', '10.9', 'g/dL', '12.0–15.5', 'low', 'Lower than normal, which fits low iron. It should rise with iron tablets.'], ['Ferritin (iron stores)', '9', 'ng/mL', '15–150', 'low', 'Your iron stores are low. This is why you feel tired.'], ['Fasting glucose', '92', 'mg/dL', '70–99', 'ok', 'Normal. No sign of diabetes.'], ['Total cholesterol', '214', 'mg/dL', 'below 200', 'high', 'Slightly high. Less fried food and more walking help.'], ['Platelets', '268', '×10³/µL', '150–400', 'ok', 'Normal.']];
-const FAMILY = [['Rina Kusuma', 'Head of family', '0001 2345 6789 0'], ['Budi Kusuma', 'Spouse', '0001 2345 6790 1'], ['Sari Kusuma', 'Child · 9 years', '0001 2345 6791 2']];
-const NOTIFS = () => [S.bk.ref ? ['New referral', 'dr. Maya Lestari referred you to ' + spec()[0] + '. Choose a hospital and time.', 'hosp', 'Just now', 1] : null, ['Your turn soon', '3 people ahead at internal medicine. Estimated call 09:52.', 'queue', '08:41', 1], ['Medicine ready', 'Your medicine is ready at counter B, RS Mitra Sehat pharmacy.', 'meds', 'Yesterday', 0], ['Contribution reminder', 'December contribution for 3 members is due by the 10th.', 'dues', '1 Dec', 0], ['Visit summary ready', 'Your 2 Dec summary from Puskesmas Sukamaju is in Visit history.', 'history', '2 Dec', 0], ['Lab results ready', 'Haemoglobin and ferritin results are in. Tap to see what they mean.', 'labs', '19 Nov', 0], ['Claim paid', 'RS Mitra Sehat claim for 18 Nov was paid by BPJS. You paid Rp0.', 'claims', '2 Dec', 0]].filter(Boolean);
-const SVC = [
-  ['Get care', [['Symptom check', 'check', I.plus], ['Book a visit', 'book', I.cal], ['Faskes 1', 'fktp', I.home], ['Hospital (referral)', 'hosp', I2.ref], ['My queue', 'queue', I.clock], ['Entry pass', 'pass', I.qr]]],
-  ['After your visit', [['Visit history', 'history', I2.hist], ['Lab results', 'labs', I2.lab], ['My medicines', 'meds', I.pill], ['Reminders', 'reminders', I.bell], ['Bills & claims', 'claims', I2.bill], ['Health record', 'health', I2.heart]]],
-  ['Membership', [['Member info', 'member', I2.card], ['Family', 'family', I2.fam], ['Contributions', 'dues', I2.wallet], ['Change Faskes 1', 'faskes', I2.swap], ['What is covered?', 'cover', I.shield], ['Help', 'help', I2.help]]]
-];
-
-V.services = () => {
-  const q = (S.svcQ || '').toLowerCase().trim();
-  const groups = SVC.map(g => [g[0], g[1].filter(x => !q || x[0].toLowerCase().includes(q))]).filter(g => g[1].length);
-  return `<div class="scr">${top('All services', 'Everything in one place')}<div class="bd">
-  <label style="display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:14px;border:1px solid #D5DCE6;background:#fff">${ic('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', '#4B5563', 20, 2)}<input id="svcq" data-k="svcq" value="${esc(S.svcQ || '')}" placeholder="Search services" aria-label="Search services" style="flex:1;border:0;outline:0;font:16px 'Plus Jakarta Sans',sans-serif;background:transparent;color:#111827"></label>
-  ${groups.length ? groups.map(g => `<div style="display:flex;flex-direction:column;gap:10px"><span class="h2">${g[0]}</span><div class="card" style="padding:16px 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 4px">${g[1].map((x, i) => `<button data-act="go" data-v="${x[1]}" style="border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0"><span style="width:50px;height:50px;border-radius:16px;background:${i % 2 ? '#E7F5E8' : '#E8F0FD'};display:grid;place-items:center">${ic(x[2], i % 2 ? '#3FA34D' : '#2F64D6', 24, 2)}</span><span style="font-size:12px;font-weight:600;line-height:1.3;text-align:center">${x[0]}</span></button>`).join('')}</div></div>`).join('') : `<div class="card mut" style="text-align:center">No service matches "${esc(q)}".</div>`}
-  </div>${nav('services')}</div>`;
-};
-
-V.notifs = () => `<div class="scr">${top('Notifications', 'Updates about your care')}<div class="bd" style="gap:10px">
-  ${NOTIFS().map(n => `<button class="lrow" data-act="go" data-v="${n[2]}" style="align-items:flex-start;${n[4] ? 'background:#EEF4FF;border-color:#D6E4FF' : ''}"><span style="width:10px;height:10px;border-radius:5px;margin-top:6px;flex:none;background:${n[4] ? '#2F64D6' : 'transparent'}"></span><span style="flex:1"><span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">${n[0]}</b><span class="sub" style="white-space:nowrap">${n[3]}</span></span><span style="display:block;font-size:13px;color:#374151;line-height:1.45;margin-top:2px">${n[1]}</span></span></button>`).join('')}
-  <span class="mut" style="font-size:12px;text-align:center">WhatsApp updates show only time, place and stage, never your diagnosis or medicines.</span>
-  </div>${nav('notifs')}</div>`;
-
-V.profile = () => {
-  const p = S.pref;
-  return `<div class="scr">${top('Profile', '')}<div class="bd">
-  <div style="display:flex;align-items:center;gap:14px"><span style="width:56px;height:56px;border-radius:28px;background:#fff;border:1px solid #D5DCE6;color:#2F64D6;font-weight:800;font-size:18px;display:grid;place-items:center;flex:none">RK</span><div><b style="font-size:18px">RINA KUSUMA</b><div class="sub">JKN 0001 2345 6789 0 · Active, class 2</div></div></div>
-  <button data-act="go" data-v="member" style="display:flex;align-items:center;gap:12px;padding:16px;border:0;border-radius:18px;background:linear-gradient(100deg,#2F64D6,#3D6FDB 55%,#4CAF50);color:#fff;text-align:left"><span style="flex:1"><b style="font-size:16px;display:block">My JKN membership</b><span style="font-size:13px;color:#E6EEFF">3 family members · Faskes 1 Puskesmas Sukamaju</span></span>${ic('M5 12h14M13 6l6 6-6 6', '#fff', 22, 2)}</button>
-  <span class="h2">Account</span>
-  <div class="card" style="padding:4px 12px">${row(I2.card, 'Member info', 'Card, status and Faskes 1', 'member')}${row(I2.fam, 'Family', '3 members', 'family')}${row(I2.wallet, 'Contributions', 'Rp300,000 due by 10 Dec', 'dues')}${row(I2.heart, 'Health record', 'Conditions, readings, medicines', 'health')}${row(I2.swap, 'Change Faskes 1', 'Current: Puskesmas Sukamaju', 'faskes')}</div>
-  <span class="h2">Preferences</span>
-  <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:12px">
-    <div style="display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:14px;display:block">Language</b><span class="sub">The app is shown in English</span></span><span class="lang" style="margin:0;font-size:12px">${ic(I.globe, '#4B5563', 13, 2)}EN</span></div>
-    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><button class="chip on" aria-pressed="true">English (EN)</button><button class="chip" disabled style="opacity:.6;cursor:not-allowed">Bahasa Indonesia · soon</button></div>
-    <div style="height:1px;background:#EEF1F6"></div>
-    ${[['wa', 'WhatsApp queue updates', 'Time, place and stage only'], ['rem', 'Medicine reminders', 'Push notification at each dose time'], ['share', 'Share my symptom check with my doctor', 'So you don\'t repeat yourself'], ['research', 'Use my anonymised data to improve services', 'No name, NIK or diagnosis leaves the system'], ['bio', 'Log in with fingerprint or face', 'On this phone only']].map(x => `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span><b style="font-size:14px;display:block">${x[1]}</b><span class="sub">${x[2]}</span></span>${sw(p[x[0]], 'pref', x[0], x[1])}</div>`).join('')}
-  </div>
-  <span class="h2">Support</span>
-  <div class="card" style="padding:4px 12px">${row(I2.help, 'Help and FAQ', 'Referrals, ER, bookings', 'help')}${row(I2.lock, 'Privacy and your data', 'How your health data is protected', 'privacy')}</div>
-  <button class="btn o" data-act="toast" data-v="Demo: you would be logged out here.">Log out</button>
-  <span class="sub" style="text-align:center;font-size:11px">Team concept prototype · version 0.9</span>
-  </div>${nav('profile')}</div>`;
-};
-
-V.history = () => `<div class="scr">${top('Visit history', 'Summaries written from your doctor\'s notes')}<div class="bd" style="gap:10px">
-  ${Object.entries(VISITS).map(([id, v]) => `<button class="lrow" data-act="visit" data-v="${id}" style="align-items:flex-start"><span class="kic" style="width:40px;height:40px;background:${v.kind === 'Faskes 1' ? '#E7F5E8' : '#E8F0FD'}">${ic(v.kind === 'Faskes 1' ? I.home : I2.ref, v.kind === 'Faskes 1' ? '#3FA34D' : '#2F64D6', 20, 2)}</span><span style="flex:1"><span class="sub" style="font-weight:600">${v.date} · ${v.kind}</span><b style="display:block;font-size:14px">${v.place}</b><span style="font-size:13px;color:#374151">${v.dx}</span></span>${ic('M9 6l6 6-6 6', '#9AA3B2', 18, 2)}</button>`).join('')}
-  </div></div>`;
-
-V.visit = () => {
-  const v = VISITS[S.visit || 'v2'];
-  const list = (a, d) => a.length ? a.map(t => `<div class="row" style="font-size:13px">${ic(d, '#2F64D6', 16, 2.2)}<span>${t}</span></div>`).join('') : `<span class="sub">None</span>`;
-  return `<div class="scr">${top('Visit summary', v.date + ' · ' + v.place)}<div class="bd">
-  <div class="card" style="display:flex;flex-direction:column;gap:6px"><span class="sub" style="font-weight:600">${v.kind} · ${v.doctor}</span><span style="font-size:13px;color:#374151">Reason: ${v.reason}</span><div style="background:#EEF4FF;border-radius:12px;padding:10px 12px;margin-top:4px"><span class="sub" style="font-weight:700;color:#1E4FB8">Doctor's diagnosis</span><b style="display:block;font-size:16px">${v.dx}</b><span class="sub">ICD-10 ${v.code}</span></div></div>
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${v.vit.map(x => `<div class="card" style="padding:10px 12px"><span class="sub">${x[0]}</span><b style="display:block;font-size:15px">${x[1]}</b></div>`).join('')}</div>
-  <div class="card" style="display:flex;flex-direction:column;gap:6px"><span class="h2">What the doctor said</span><span style="font-size:14px;line-height:1.55;color:#374151">${v.notes}</span><span class="ai" style="margin-top:4px">${ic(I.spark, '#1E4FB8', 13, 2)}Plain-language summary, approved by ${v.doctor.split(',')[0]}</span></div>
-  <div class="card" style="display:flex;flex-direction:column;gap:8px"><span class="h2">Medicines</span>${list(v.meds, I.pill)}<span class="h2" style="margin-top:6px">Tests</span>${list(v.tests, I2.lab)}${v.tests.length ? `<button class="btn o sm" data-act="go" data-v="labs" style="align-self:flex-start">See lab results</button>` : ''}</div>
-  <div style="background:#FFF4D6;border-radius:14px;padding:12px 14px"><b style="font-size:13px;color:#7A4B00">Next step</b><div style="font-size:13px;color:#4A3000">${v.next}</div></div>
-  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b style="font-size:14px;display:block">You paid Rp0</b><span class="sub">${v.claim === 'paid' ? 'Hospital claim paid by BPJS' : 'Covered by Faskes 1 capitation'}</span></span><button class="btn o sm" data-act="go" data-v="claims">Bill details</button></div>
-  </div></div>`;
-};
-
-V.labs = () => `<div class="scr">${top('Lab results', '18 Nov 2026 · RS Mitra Sehat lab')}<div class="bd" style="gap:10px">
-  <div class="row" style="font-size:13px;background:#EEF4FF;border-radius:12px;padding:10px 12px">${ic(I.info, '#1E4FB8', 18, 2.2)}<span>Each result comes with a plain explanation, reviewed by dr. Andi Pratama. Ask your doctor about anything unclear.</span></div>
-  ${LABS.map(l => { const c = l[4] === 'ok' ? ['#E7F5E8', '#2E7D32', 'Normal'] : l[4] === 'low' ? ['#FFF4D6', '#7A4B00', 'Low'] : ['#FDECEC', '#B42318', 'High']; return `<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:14px">${l[0]}</b><span class="badge" style="background:${c[0]};color:${c[1]}">${c[2]}</span></div><div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:22px;color:${c[1]}">${l[1]}</b><span class="sub">${l[2]} · normal ${l[3]}</span></div><span style="font-size:13px;color:#374151;line-height:1.45">${l[5]}</span></div>`; }).join('')}
-  </div></div>`;
-
-V.claims = () => {
-  const tl = [['Visit', '18 Nov'], ['Claim sent', '20 Nov'], ['Verified', '27 Nov'], ['Paid', '2 Dec']];
-  return `<div class="scr">${top('Bills and claims', 'What your visits cost, and who paid')}<div class="bd">
-  <div style="background:linear-gradient(110deg,#4CAF50,#3D6FDB 55%);color:#fff;border-radius:18px;padding:16px"><span style="font-size:12px;font-weight:700;opacity:.85">YOU PAID THIS YEAR</span><b style="display:block;font-size:30px">Rp0</b><span style="font-size:13px;color:#E6EEFF">3 visits since November, all covered by JKN</span></div>
-  <div class="card" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;gap:8px"><span><b style="font-size:14px;display:block">RS Mitra Sehat · 18 Nov</b><span class="sub">Internal medicine, outpatient</span></span><span class="badge" style="background:#E7F5E8;color:#2E7D32;align-self:flex-start">Paid</span></div>
-  <div style="display:flex;align-items:center;gap:4px">${tl.map((t, i) => `<span style="flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:62px"><span style="width:22px;height:22px;border-radius:11px;background:#3FA34D;display:grid;place-items:center">${ic(I.check, '#fff', 12, 3)}</span><span style="font-size:11px;font-weight:700;text-align:center">${t[0]}</span><span class="sub" style="font-size:11px">${t[1]}</span></span>${i < 3 ? '<span style="flex:1;height:2px;background:#3FA34D;margin-top:-34px"></span>' : ''}`).join('')}</div>
-  ${[['Specialist consultation', 'Covered'], ['Blood tests (2)', 'Covered'], ['Medicine (2 items)', 'Covered'], ['Your share', 'Rp0']].map(x => `<div style="display:flex;justify-content:space-between;font-size:13px;border-top:1px solid #EEF1F6;padding-top:8px"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}
-  <span class="ai">${ic(I.spark, '#1E4FB8', 13, 2)}All documents complete on first try</span></div>
-  <div class="card" style="display:flex;justify-content:space-between;gap:8px"><span><b style="font-size:14px;display:block">Puskesmas Sukamaju · 2 Dec</b><span class="sub">Faskes 1 visits are paid through capitation, so no claim is needed</span></span><span class="badge" style="background:#E8F0FD;color:#1E4FB8;align-self:flex-start">Rp0</span></div>
-  <span class="mut" style="font-size:12px">Asked to pay for something you think JKN covers? Report it in Help.</span>
-  </div></div>`;
-};
-
-V.member = () => `<div class="scr">${top('Member info', 'Your JKN card')}<div class="bd">
-  <div style="border-radius:20px;padding:18px;color:#fff;background:linear-gradient(120deg,#2F64D6,#3D6FDB 50%,#4CAF50);display:flex;flex-direction:column;gap:14px"><div style="display:flex;justify-content:space-between"><span style="font-size:13px;font-weight:700">JKN card · digital</span><span class="badge" style="background:rgba(255,255,255,.22);color:#fff">Active</span></div><div><span style="font-size:12px;opacity:.85">Card number</span><b style="display:block;font-size:21px;letter-spacing:.06em">0001 2345 6789 0</b></div><div style="display:flex;justify-content:space-between;font-size:12px"><span><span style="opacity:.85;display:block">Name</span><b>RINA KUSUMA</b></span><span><span style="opacity:.85;display:block">Class</span><b>2</b></span><span><span style="opacity:.85;display:block">Born</span><b>14 Apr 1988</b></span></div></div>
-  <div class="card" style="padding:6px 14px">${[['NIK', '3273 •••• •••• 0042'], ['Segment', 'Self-paying worker (PBPU)'], ['Faskes 1', 'Puskesmas Sukamaju'], ['Member since', 'March 2016'], ['Phone', '0812 •••• 4471'], ['Email', 'rina•••@mail.com']].map(x => `<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #EEF1F6;font-size:13px"><span class="sub" style="font-size:13px">${x[0]}</span><b style="text-align:right">${x[1]}</b></div>`).join('')}</div>
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><button class="btn o" data-act="go" data-v="pass" style="height:46px">Show QR</button><button class="btn o" data-act="toast" data-v="Demo: data change request opens here." style="height:46px">Update data</button></div>
-  </div></div>`;
-
-V.family = () => `<div class="scr">${top('Family', 'Members on your family card')}<div class="bd" style="gap:10px">
-  ${FAMILY.map((f, i) => `<div class="card" style="display:flex;align-items:center;gap:12px;padding:14px"><span style="width:44px;height:44px;border-radius:22px;background:${i ? '#E7F5E8' : '#E8F0FD'};color:${i ? '#2E7D32' : '#1E4FB8'};font-weight:800;display:grid;place-items:center;flex:none">${f[0].split(' ').map(w => w[0]).join('')}</span><span style="flex:1"><b style="font-size:14px;display:block">${f[0]}</b><span class="sub">${f[1]} · ${f[2]}</span></span><span class="badge" style="background:#E7F5E8;color:#2E7D32">Active</span></div>`).join('')}
-  <div class="row" style="font-size:13px;background:#EEF4FF;border-radius:12px;padding:10px 12px">${ic(I.info, '#1E4FB8', 18, 2.2)}<span>You can book visits and see queues for family members. Their health details stay private to them unless they are under 18.</span></div>
-  <button class="btn o" data-act="toast" data-v="Demo: adding a family member opens here.">Add family member</button>
-  </div></div>`;
-
-V.dues = () => {
-  const hist = [['December 2026', 'Due 10 Dec', 0], ['November 2026', 'Paid 8 Nov · auto-debit', 1], ['October 2026', 'Paid 7 Oct · auto-debit', 1], ['September 2026', 'Paid 9 Sep · e-wallet', 1]];
-  return `<div class="scr">${top('Contributions', 'Monthly JKN payments')}<div class="bd">
-  <div class="card" style="display:flex;flex-direction:column;gap:10px"><span class="sub" style="font-weight:600">December 2026 · 3 members · class 2</span><b style="font-size:28px">Rp300,000</b><span class="sub">Sample amount · due 10 Dec 2026</span><button class="btn" data-act="toast" data-v="Demo: payment continues in your bank or e-wallet app.">Pay now</button></div>
-  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span><b style="font-size:14px;display:block">Auto-debit</b><span class="sub">Pay automatically on the 5th</span></span>${sw(S.autodebit, 'autodebit', '1', 'Auto-debit')}</div>
-  <span class="h2">History</span>
-  <div class="card" style="padding:4px 14px">${hist.map(h => `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #EEF1F6"><span><b style="font-size:14px;display:block">${h[0]}</b><span class="sub">${h[1]}</span></span><span class="badge" style="background:${h[2] ? '#E7F5E8' : '#FFF4D6'};color:${h[2] ? '#2E7D32' : '#7A4B00'}">${h[2] ? 'Paid' : 'Due'}</span></div>`).join('')}</div>
-  <div class="row" style="font-size:13px;background:#FFF4D6;border-radius:12px;padding:10px 12px;color:#4A3000">${ic(I.info, '#7A4B00', 18, 2.2)}<span>If a payment is missed, membership becomes inactive. A staged payment plan can help you catch up.</span></div>
-  </div></div>`;
-};
-
-V.faskes = () => {
-  const O = [['Puskesmas Sukamaju', '1.4 km · Mon–Sat 07:30–14:00', 'Current'], ['Klinik Pratama Sehat Bersama', '0.9 km · Mon–Sat 08:00–21:00', 'Evening hours'], ['dr. Lina Marlina (family doctor)', '2.1 km · Mon–Fri 17:00–21:00', 'After work']];
-  const sel = S.fk || 0;
-  return `<div class="scr">${top('Change Faskes 1', 'Your primary clinic')}<div class="bd" style="gap:10px">
-  <div class="row" style="font-size:13px;background:#EEF4FF;border-radius:12px;padding:10px 12px">${ic(I.info, '#1E4FB8', 18, 2.2)}<span>You can change once every 3 months. The new Faskes 1 is active from the 1st of next month.</span></div>
-  ${O.map((o, i) => `<button class="sel${sel === i ? ' on' : ''}" data-act="fk" data-v="${i}"><span style="display:flex;justify-content:space-between;gap:8px;width:100%"><b style="font-size:14px">${o[0]}</b><span class="badge" style="background:${i ? '#EEF1F6' : '#E8F0FD'};color:${i ? '#4B5563' : '#1E4FB8'}">${o[2]}</span></span><span class="sub">${o[1]}</span></button>`).join('')}
-  </div><div class="foot"><button class="btn" data-act="toast" data-v="${sel ? 'Demo: request sent. Active from 1 Jan 2027.' : 'This is already your Faskes 1.'}">${sel ? 'Change to this Faskes 1' : 'Choose a new Faskes 1'}</button></div></div>`;
-};
-
-V.health = () => {
-  const bp = [[142, 'Jul'], [140, 'Aug'], [136, 'Sep'], [128, 'Nov'], [132, '18 Nov'], [138, '2 Dec']];
-  return `<div class="scr">${top('Health record', 'From your visits at JKN facilities')}<div class="bd">
-  <div class="card" style="display:flex;flex-direction:column;gap:8px"><span class="h2">Conditions</span>${[['High blood pressure', 'Since 2023 · controlled'], ['Iron-deficiency anaemia', 'Since Nov 2026 · on treatment']].map(c => `<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><b>${c[0]}</b><span class="sub">${c[1]}</span></div>`).join('')}<span class="h2" style="margin-top:6px">Allergies</span><span class="sub" style="font-size:13px">None recorded</span></div>
-  <div class="card" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between"><span class="h2">Blood pressure (top number)</span><span class="sub">target below 140</span></div>
-  <div style="display:flex;align-items:flex-end;gap:8px;height:130px;border-bottom:1px solid #E3E8F0;position:relative"><span style="position:absolute;left:0;right:0;bottom:${(140 - 100) / 50 * 100}%;border-top:1.5px dashed #E5484D"></span>${bp.map(b => `<span style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px"><b style="font-size:11px">${b[0]}</b><span style="width:100%;max-width:30px;border-radius:6px 6px 0 0;height:${(b[0] - 100) / 50 * 100}%;background:${b[0] >= 140 ? '#E5484D' : '#2F64D6'}"></span></span>`).join('')}</div>
-  <div style="display:flex;gap:8px">${bp.map(b => `<span class="sub" style="flex:1;text-align:center;font-size:11px">${b[1]}</span>`).join('')}</div>
-  <span style="font-size:13px;color:#374151">Down from 142 in July. Keep going with your morning amlodipine.</span></div>
-  ${row(I.pill, 'Current medicines', 'Amlodipine, iron tablets, omeprazole', 'meds')}
-  ${row(I2.hist, 'Visit history', '3 visits since November', 'history')}
-  </div></div>`;
-};
-
-V.help = () => {
-  const F = [['Do I need a referral for the ER?', 'No. In an emergency go straight to any ER or call 119. JKN covers emergency care without a referral.'], ['Why must I visit my Faskes 1 first?', 'Your Faskes 1 handles most problems. If you need a specialist, the doctor there issues a referral, which you then use to book a hospital in this app.'], ['How long is a referral valid?', '90 days from the day it is issued, for the specialist named on it.'], ['What if I miss my booked time?', 'Your place moves to the next free time that day if there is one. Otherwise rebook in the app.'], ['Who sees my symptom check answers?', 'Only the doctors treating you. WhatsApp messages never include your diagnosis or medicines.'], ['Is the symptom check a diagnosis?', 'No. It is an early estimate to help you go to the right place. The doctor makes the diagnosis.']];
-  return `<div class="scr">${top('Help and FAQ', 'Answers to common questions')}<div class="bd" style="gap:10px">
-  ${F.map((f, i) => `<details class="card" style="padding:0" ${i === 0 ? 'open' : ''}><summary style="padding:14px 16px;font-size:14px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px">${f[0]}${ic('M6 9l6 6 6-6', '#6B7280', 18, 2)}</summary><div style="padding:0 16px 14px;font-size:13px;line-height:1.5;color:#374151">${f[1]}</div></details>`).join('')}
-  <div class="card" style="display:flex;flex-direction:column;gap:8px"><b style="font-size:14px">Still need help?</b><span class="sub" style="font-size:13px">BPJS Kesehatan Care Center: <b style="color:#111827">165</b></span><button class="btn o sm" data-act="toast" data-v="Demo: a complaint form opens here." style="align-self:flex-start">Report a problem</button></div>
-  </div></div>`;
-};
-
-V.privacy = () => `<div class="scr">${top('Privacy and your data', 'How your health data is protected')}<div class="bd">
-  ${[['Timing data', 'A code instead of your name, plus timestamps. Used to predict waiting times.', '#E8F0FD', '#1E4FB8'], ['Admin documents', 'Referral, SEP and membership. Stay in BPJS and hospital systems.', '#EEF1F6', '#4B5563'], ['Clinical data', 'Notes, diagnoses and lab results. Processed only inside the hospital.', '#111827', '#fff']].map((t, i) => `<div style="border-radius:16px;padding:14px 16px;background:${t[2]};color:${t[3]}"><span style="font-size:12px;font-weight:700;opacity:.8">Level ${i + 1}</span><b style="display:block;font-size:15px">${t[0]}</b><span style="font-size:13px;line-height:1.45;opacity:.9">${t[1]}</span></div>`).join('')}
-  <div class="card" style="font-size:13px;line-height:1.5;color:#374151">Your data is handled under Indonesia's Personal Data Protection Law (UU 27/2022) and medical record rules (Permenkes 24/2022). You can change what you share in Profile at any time.</div>
-  </div></div>`;
-
-/* ---------- render & events ---------- */
-const app = document.getElementById('app'), jump = document.getElementById('jump');
-function render(fade, keepScroll) {
-  const sc = app.querySelector('.bd'), y = keepScroll && sc ? sc.scrollTop : 0;
-  app.innerHTML = V[S.scr]() + (S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : '');
-  if (fade) app.firstElementChild.classList.add('fade');
-  const nb = app.querySelector('.bd'); if (nb) nb.scrollTop = y;
-  jump.innerHTML = SCREENS.map(s => `<button data-go="${s[0]}" aria-current="${S.scr === s[0]}">${s[1]}</button>`).join('');
-}
-function go(v, noPush) {
-  if (!V[v]) v = 'home';
-  if (!noPush && v !== S.scr) { S.hist.push(S.scr); if (S.hist.length > 30) S.hist.shift(); }
-  if (v === 'book' && S.scr !== 'book') S.sheet = true;
-  S.scr = v;
-  try { if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v); } catch (e) {}
-  render(true);
-}
-let toastT;
-function toast(t) { S.toast = t; render(false, true); clearTimeout(toastT); toastT = setTimeout(() => { S.toast = ''; const el = app.querySelector('.toast'); if (el) el.remove(); }, 2600); }
-function curQ() { const c = S.ck; return c.step >= 4 && typeof c.step === 'number' ? TREES[treeOf(c.text)][c.step - 4] : null; }
-function startCase(n) { S.ck = JSON.parse(JSON.stringify(CASES[n])); go('check'); }
-const A = {
-  go,
-  case: v => startCase(v),
-  back: v => { const p = S.hist.pop(); go(p && p !== S.scr ? p : (v || 'home'), true); },
-  visit: v => { S.visit = v; go('visit'); },
-  pref: v => { S.pref[v] = !S.pref[v]; render(false, true); },
-  autodebit: () => { S.autodebit = !S.autodebit; render(false, true); },
-  fk: v => { S.fk = +v; render(false, true); },
-  toast: v => toast(v),
-  sheet: v => { S.sheet = v === '1'; render(); },
-  pickKind: v => { S.sheet = false; go(v); },
-  startScreen: () => { S.ck = blankCheck(); S.ck.from = 'fktp'; go('check'); },
-  fday: v => { S.bk.day = +v; render(false, true); },
-  fslotPick: v => { S.bk.fs = +v; render(false, true); },
-  bookF: () => { S.bk.fs = fsIdx(); S.bk.booked = true; S.bk.kind = 'fktp'; S.cur = 2; go('pass'); },
-  bookH: () => { S.bk.hbooked = true; S.bk.kind = 'hosp'; S.cur = 0; go('pass'); },
-  refer: () => { S.bk.ref = true; S.cur = 6; render(false, true); },
-  dur: v => { S.ck.dur = v; S.ck.err = ''; render(false, true); },
-  pat: v => { S.ck.pat = v; S.ck.err = ''; render(false, true); },
-  other: v => { const o = S.ck.other; if (v === 'none') { S.ck.other = o.none ? {} : { none: true }; } else { o[v] = !o[v]; delete o.none; } render(false, true); },
-  yn: v => { const q = curQ(), f = S.ck.fu[q.id]; f.yn = v; S.ck.err = ''; render(false, true); },
-  fchoice: v => { S.ck.fu[curQ().id].choice = v; S.ck.err = ''; render(false, true); },
-  fopt: v => { const q = curQ(), f = S.ck.fu[q.id]; if (v === 'none') { f.opts = f.opts.none ? {} : { none: true }; } else { f.opts[v] = !f.opts[v]; delete f.opts.none; } S.ck.err = ''; render(false, true); },
-  cknext: () => {
-    const c = S.ck, total = 4 + TREES[treeOf(c.text)].length;
-    if (c.step === 0 && c.text.trim().length < 3) { c.err = 'Tell us a little about how you feel first.'; return render(false, true); }
-    if (c.step === 1 && !c.dur) { c.err = 'Choose how long you have had it.'; return render(false, true); }
-    if (c.step === 2 && !c.pat) { c.err = 'Choose the option closest to how it feels.'; return render(false, true); }
-    const q = curQ();
-    if (q && q.type === 'yn' && !(c.fu[q.id] || {}).yn) { c.err = 'Choose Yes, No or Not sure.'; return render(false, true); }
-    if (q && q.type === 'choice' && !(c.fu[q.id] || {}).choice) { c.err = 'Choose one option.'; return render(false, true); }
-    c.err = ''; c.step = c.step + 1 >= total ? 'result' : c.step + 1; if (c.step === 'result') c.done = true; render(true);
-  },
-  ckback: () => { const c = S.ck, total = 4 + TREES[treeOf(c.text)].length; c.err = ''; c.step = c.step === 'result' ? total - 1 : Math.max(0, c.step - 1); render(true); },
-  toResult: () => { S.ck.step = 'result'; render(true); },
-  prep: v => { S.cond = v; S.ck.step = 'prep'; render(true); },
-  sendEr: () => { S.ck.sent = true; render(false, true); },
-  hosp: v => { S.hosp = +v; render(false, true); }, slot: v => { S.slot = +v; render(false, true); },
-  qnext: () => { S.cur = Math.min(S.cur + 1, 6); render(false, true); }, qreset: () => { S.cur = 2; render(false, true); },
-  cover: v => { S.cover = v; render(false, true); }, pick: v => { S.pick = +v; render(false, true); },
-  redeem: () => { S.redeemed = !S.redeemed; render(false, true); },
-  dose: v => { S.taken[v] = !S.taken[v]; render(false, true); }
-};
-app.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b || b.disabled || !A[b.dataset.act]) return; A[b.dataset.act](b.dataset.v); });
-app.addEventListener('input', e => {
-  const k = e.target.dataset.k;
-  if (k === 'text') { const old = treeOf(S.ck.text); S.ck.text = e.target.value; if (treeOf(S.ck.text) !== old) S.ck.fu = {}; }
-  else if (k === 'otherText') S.ck.otherText = e.target.value;
-  else if (k === 'svcq' || k === 'homeq') { S.svcQ = e.target.value; if (k === 'homeq') go('services'); else render(false, true); const i = document.getElementById('svcq'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
-  else if (k === 'fuOther') { const q = curQ(); if (q) S.ck.fu[q.id].other = e.target.value; }
-  else if (e.target.id === 'cq') {
-    const t = e.target.value.toLowerCase(), m = /tb|tuber|cough|lung/.test(t) ? 'tb' : /blood pressure|hyper|tension/.test(t) ? 'ht' : /emerg|er\b|accident|igd/.test(t) ? 'er' : null;
-    if (m && m !== S.cover) { S.cover = m; const v = e.target.value; render(); const i = document.getElementById('cq'); i.value = v; i.focus(); }
-  }
-});
-document.querySelector('.cases').addEventListener('click', e => { const b = e.target.closest('[data-case]'); if (b) startCase(b.dataset.case); });
-jump.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
-window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== S.scr && V[h]) go(h); });
-const dev = document.getElementById('device');
-const fit = () => { dev.style.setProperty('--s', Math.min(1, (innerHeight - 32) / 868).toFixed(3)); };
-const ro = new ResizeObserver(fit); ro.observe(document.body); fit();
-const h0 = location.hash.slice(1); if (V[h0]) S.scr = h0;
-render();
-}
-</script>
+  <!-- Load order matters: core → data → logic → screens → main -->
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/assess.js"></script>
+  <script src="assets/js/screens-care.js"></script>
+  <script src="assets/js/screens-account.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

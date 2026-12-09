@@ -1,0 +1,56 @@
+/* MyJKN+ · design tokens and reset
+   Palette follows the familiar JKN / BPJS Kesehatan green + blue:
+   green leads (actions, active states), blue supports (secondary tiles, info). */
+:root {
+  /* brand */
+  --p: #00843F;          /* primary green: buttons, active states (white text passes AA) */
+  --p-2: #00A651;        /* bright green: gradients, accents */
+  --p-ink: #006432;      /* green text on light tints */
+  --p-soft: #E3F4EA;     /* selected chips, soft badges */
+  --p-tint: #D9F0E2;
+  --b: #0A5BAA;          /* secondary blue */
+  --b-ink: #084785;
+  --b-soft: #E6F0FA;
+  --sun: #FFC20E;        /* small highlights only */
+  --grad: linear-gradient(120deg, #00A651 0%, #00843F 45%, #0A5BAA 100%);
+
+  /* status */
+  --ok: #12A150;
+  --ok-soft: #E3F4EA;
+  --ok-ink: #0B6B35;
+
+  /* text on the primary colour */
+  --on-p: #E2F5EA;
+  --on-p-2: #C9EBD7;
+
+  /* surfaces */
+  --app-bg: #F3F7F5;     /* inside the phone */
+  --page: #EFF6F2;       /* desktop page */
+  --ink: #0F1F17;
+  --muted: #55655C;
+  --line: #D8E3DC;
+
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body {
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.55 var(--font);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; cursor: pointer; color: inherit; }
+a { color: inherit; }
+input, textarea { font-family: var(--font); }
+img, svg { max-width: 100%; }
+:focus-visible { outline: 3px solid #7FD3A5; outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
